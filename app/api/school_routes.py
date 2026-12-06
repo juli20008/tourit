@@ -4,6 +4,8 @@ Proxies the two York Region school boards' public ArcGIS services, normalises
 features to GeoJSON (polygons: {name}; points: {name, address, school: true})
 and caches the result in memory for a day (boundaries change once a year).
 """
+import json
+import os
 import re
 import time
 
@@ -152,6 +154,10 @@ def _ycdsb_name(raw, layer_key):
     return raw.title() + (" CES" if layer_key.endswith("elem") else " CHS")
 
 
+# Fraser Institute overall ratings (out of 10), keyed by the school names used above.
+with open(os.path.join(os.path.dirname(__file__), "..", "data", "fraser_ratings.json"), encoding="utf-8") as _f:
+    _RATINGS = json.load(_f)["ratings"]
+
 _TTL = 24 * 3600
 _cache = {}  # key -> (fetched_at, geojson)
 
@@ -176,7 +182,8 @@ def _fetch(key):
         name = (f.get("properties") or {}).get(name_field) or ""
         if key.startswith("catholic"):
             name = _ycdsb_name(name, key)
-        features.append({"type": "Feature", "geometry": f["geometry"], "properties": {"name": name}})
+        features.append({"type": "Feature", "geometry": f["geometry"],
+                         "properties": {"name": name, "rating": _RATINGS.get(name)}})
 
     url, where, name_field, addr_field = _POINTS[key]
     r = requests.get(url, params={"where": where, "outFields": f"{name_field},{addr_field}",
@@ -190,7 +197,8 @@ def _fetch(key):
         if key.startswith("catholic"):
             name = _ycdsb_name(name, key)
         features.append({"type": "Feature", "geometry": f["geometry"],
-                         "properties": {"name": name, "address": props.get(addr_field) or "", "school": True}})
+                         "properties": {"name": name, "address": props.get(addr_field) or "", "school": True,
+                                        "rating": _RATINGS.get(name)}})
     return {"type": "FeatureCollection", "features": features}
 
 

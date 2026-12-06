@@ -27,6 +27,11 @@ const SCHOOL_LAYERS = [
   { key: 'catholic-sec',  zh: '天主教中学', en: 'Catholic secondary',  color: '#be123c' },
 ];
 const schoolGeoCache = {};  // layer key -> GeoJSON (boundaries change yearly)
+// "Silver Stream PS 9.3" — Fraser rating (out of 10) when the school has one
+const schoolLabel = (f) => {
+  const r = f.getProperty('rating');
+  return r != null ? `${f.getProperty('name')} ${Number(r).toFixed(1)}` : f.getProperty('name');
+};
 
 // ── Community boundary overlay (torontomls.net tile layer) ────────────────────
 
@@ -269,10 +274,10 @@ const MapCore = withGoogleMap((props) => {
 					},
 					title: '', zIndex: 5,
 				};
-				data.setStyle((f) => (f.getProperty('school') ? { ...pin, title: f.getProperty('name') } : base));
+				data.setStyle((f) => (f.getProperty('school') ? { ...pin, title: schoolLabel(f) } : base));
 				data.addListener('mouseover', (e) => {
 					if (!e.feature.getProperty('school')) data.overrideStyle(e.feature, { fillOpacity: 0.2, strokeWeight: 2.6 });
-					setHoverSchool(e.feature.getProperty('name'));
+					setHoverSchool(schoolLabel(e.feature));
 				});
 				data.addListener('mouseout', (e) => { data.revertStyle(e.feature); setHoverSchool(null); });
 				data.addListener('click', (e) => {
@@ -282,8 +287,8 @@ const MapCore = withGoogleMap((props) => {
 					el.className = 'notranslate';
 					el.style.cssText = 'font:600 13px/1.4 Arial,sans-serif;color:#111;padding:2px 4px';
 					el.textContent = e.feature.getProperty('school')
-						? e.feature.getProperty('name')
-						: `${t('学区：', 'Zone: ')}${e.feature.getProperty('name')}`;
+						? schoolLabel(e.feature)
+						: `${t('学区：', 'Zone: ')}${schoolLabel(e.feature)}`;
 					const addr = e.feature.getProperty('address');
 					if (addr) {
 						const a = document.createElement('div');
@@ -603,7 +608,7 @@ const MapCore = withGoogleMap((props) => {
 							{SCHOOL_LAYERS.map((l) => (
 								<button
 									key={l.key}
-									onClick={() => { setSchoolLayer(l.key); setActiveLayer(null); }}
+									onClick={() => setSchoolLayer(l.key)}
 									className={`w-full text-left px-3 py-1.5 flex items-center gap-2 hover:bg-[#f1f5f9] ${schoolLayer === l.key ? 'font-bold bg-[#f1f5f9]' : ''}`}
 								>
 									<span style={{ width: 10, height: 10, borderRadius: 2, border: `2px solid ${l.color}`, background: `${l.color}22` }} />
