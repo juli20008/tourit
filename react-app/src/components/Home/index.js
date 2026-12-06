@@ -98,11 +98,14 @@ export default function Home() {
               </a>
             </div>
 
-            <dl className="hp-hero-facts">
-              <div><dt>{t("买 · 卖 · 租", "Buy · Sell · Lease")}</dt><dd>{t("一站式服务", "Full service")}</dd></div>
-              <div><dt>10+</dt><dd>{t("年从业经验", "Years of experience")}</dd></div>
-              <div><dt>GTA</dt><dd>{t("全区域覆盖", "Area-wide coverage")}</dd></div>
-            </dl>
+            <Link to={MAP_URL} className="hp-hero-map">
+              <img src={mapPreview} alt={t("地图找房预览", "Map search preview")} />
+              <span className="hp-hero-map-text">
+                <span className="hp-hero-map-eyebrow">{t("地图找房", "Map Search")}</span>
+                <span className="hp-hero-map-title">{t("在售房源 · 学区边界 · 学校评分，一张地图看清", "Listings, school zones and school ratings on one map")}</span>
+                <span className="hp-hero-map-cta">{t("打开地图", "Open the map")} <i className="fa-solid fa-arrow-right" /></span>
+              </span>
+            </Link>
           </div>
 
           <div className="hp-hero-agents">
@@ -119,19 +122,6 @@ export default function Home() {
       {/* ── Featured communities ─────────────────────────────────────── */}
       <section className="hp-section hp-areas-section" id="communities">
         <div className="hp-inner">
-          <div className="hp-mapcard hp-mapcard-top">
-            <div className="hp-mapcard-text">
-              <p className="hp-eyebrow">{t("地图找房", "Map Search")}</p>
-              <h3 className="hp-mapcard-title">{t("在地图上看房源、看学区", "Browse homes and school zones on the map")}</h3>
-              <p className="hp-mapcard-sub">{t("万锦、列治文山在售与出租房源，价格一目了然；打开学区图层，房子属于哪个学区一看便知。",
-                "Listings for sale and lease across Markham and Richmond Hill, with a school-zone layer that shows which schools each home is in.")}</p>
-              <Link to={MAP_URL} className="hp-btn hp-btn-solid">{t("打开地图找房", "Open map search")} <i className="fa-solid fa-arrow-right" /></Link>
-            </div>
-            <Link to={MAP_URL} className="hp-mapcard-img" aria-label={t("打开地图找房", "Open map search")}>
-              <img src={mapPreview} alt={t("地图找房预览", "Map search preview")} loading="lazy" />
-              <span className="hp-mapcard-zoom"><i className="fa-solid fa-up-right-and-down-left-from-center" /></span>
-            </Link>
-          </div>
           <SectionHead
             eyebrow={t("重点社区", "Featured Communities")}
             title={t("重点社区介绍", "Neighbourhood Guides")}

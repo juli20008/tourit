@@ -299,3 +299,24 @@ a.hp-service:hover { background: var(--ivory); }
 
 .hp-mapcard-top { margin: 0 0 6rem; }
 @media (max-width: 700px) { .hp-mapcard-top { margin-bottom: 4rem; } }
+
+/* Map-search thumbnail inside the hero (replaces the old facts row) */
+.hp-hero-map {
+  display: grid; grid-template-columns: 210px minmax(0, 1fr); gap: 1.3rem; align-items: center;
+  margin-top: 2.6rem; padding: .7rem; max-width: 560px;
+  background: rgba(255,255,255,.08); border: 1px solid rgba(231,214,180,.35);
+  backdrop-filter: blur(4px); transition: background .25s, border-color .25s;
+}
+.hp-hero-map:hover { background: rgba(255,255,255,.14); border-color: var(--gold); }
+.hp-hero-map img { width: 210px; height: 118px; object-fit: cover; object-position: left top; display: block; }
+.hp-hero-map-text { display: flex; flex-direction: column; gap: .45rem; }
+.hp-hero-map-eyebrow { font-size: .72rem; letter-spacing: .22em; font-weight: 600; color: var(--gold-lt); }
+.hp-hero-map-title { font-family: var(--serif-zh); font-size: 1.05rem; line-height: 1.5; color: #fff; font-weight: 600; }
+.hp-hero-map-cta { font-size: .82rem; font-weight: 600; color: #fff; display: inline-flex; align-items: center; gap: .5rem; }
+.hp-hero-map-cta i { color: var(--gold); font-size: .72rem; transition: transform .25s; }
+.hp-hero-map:hover .hp-hero-map-cta i { transform: translateX(4px); }
+@media (max-width: 700px) {
+  .hp-hero-map { grid-template-columns: 120px minmax(0, 1fr); gap: .9rem; }
+  .hp-hero-map img { width: 120px; height: 84px; }
+  .hp-hero-map-title { font-size: .92rem; }
+}
