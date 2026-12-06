@@ -601,7 +601,7 @@ const MapCore = withGoogleMap((props) => {
 							{SCHOOL_LAYERS.map((l) => (
 								<button
 									key={l.key}
-									onClick={() => { setSchoolLayer(l.key); setSchoolMenuOpen(false); }}
+									onClick={() => { setSchoolLayer(l.key); setActiveLayer(null); setSchoolMenuOpen(false); }}
 									className={`w-full text-left px-3 py-1.5 flex items-center gap-2 hover:bg-[#f1f5f9] ${schoolLayer === l.key ? 'font-bold' : ''}`}
 								>
 									<span style={{ width: 10, height: 10, borderRadius: 2, border: `2px solid ${l.color}`, background: `${l.color}22` }} />

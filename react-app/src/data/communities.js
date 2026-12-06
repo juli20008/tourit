@@ -49,7 +49,7 @@ const COMMUNITIES = [
     life: {
       go: [["Mount Joy GO", 10], ["Richmond Hill GO", 11]],
       hwy: [["404", "Elgin Mills / 16th Ave", 6], ["407", "Woodbine Ave", 10]],
-      grocery: [["T&T 大统华", "9255 Woodbine Ave", 7], ["Fusion Supermarket", "8360 Kennedy Rd", 10], ["FreshWay Foodmart", "3275 Hwy 7", 10]],
+      grocery: [["T&T 大统华", "9255 Woodbine Ave", 7], ["Fusion Supermarket", "8360 Kennedy Rd", 10], ["建兴 FreshWay", "3275 Hwy 7", 10], ["Winco Food Mart", "3155 Hwy 7", 10]],
       plaza: [["王府井 Wangfujing Mall", 6], ["First Markham Place", 9], ["时代广场 Times Square", 10], ["新旺角 New Kennedy Square", 10], ["万锦市中心 Downtown Markham", 10], ["CF Markville", 11]],
     },
   },
@@ -73,7 +73,7 @@ const COMMUNITIES = [
     life: {
       go: [["Unionville GO", 6], ["Centennial GO", 6]],
       hwy: [["407", "Warden Ave", 6], ["404", "Major Mackenzie / Hwy 7", 10]],
-      grocery: [["T&T 大统华", "8339 Kennedy Rd", 4], ["Fusion Supermarket", "8360 Kennedy Rd", 4], ["Foody Mart", "5221 Hwy 7", 6], ["冠业 First Choice", "7866 Kennedy Rd", 6]],
+      grocery: [["T&T 大统华", "8339 Kennedy Rd", 4], ["Fusion Supermarket", "8360 Kennedy Rd", 4], ["Foody Mart", "5221 Hwy 7", 6], ["冠业 First Choice", "7866 Kennedy Rd", 6], ["建兴 FreshWay", "3275 Hwy 7", 9], ["Winco Food Mart", "3155 Hwy 7", 9]],
       plaza: [["新旺角 New Kennedy Square", 4], ["CF Markville", 6], ["万锦市中心 Downtown Markham", 6], ["First Markham Place", 8], ["王府井 Wangfujing Mall", 9], ["太古广场 Pacific Mall", 10]],
     },
   },
@@ -119,7 +119,7 @@ const COMMUNITIES = [
     life: {
       go: [["Richmond Hill GO", 5]],
       hwy: [["404", "16th Ave / Elgin Mills", 5], ["407", "Bayview Ave", 9]],
-      grocery: [["T&T 大统华", "9625 Yonge St", 8], ["T&T 大统华", "9255 Woodbine Ave", 8], ["H Mart", "9737 Yonge St", 9], ["Btrust", "9019 Bayview Ave", 9]],
+      grocery: [["T&T 大统华", "9625 Yonge St", 8], ["T&T 大统华", "9255 Woodbine Ave", 8], ["H Mart", "9737 Yonge St", 9], ["Btrust", "9019 Bayview Ave", 9], ["建兴 FreshWay", "3275 Hwy 7", 10], ["Winco Food Mart", "3155 Hwy 7", 10]],
       plaza: [["王府井 Wangfujing Mall", 8], ["时代广场 Times Square", 9], ["Hillcrest Mall", 10], ["First Markham Place", 11]],
     },
   },
@@ -188,7 +188,7 @@ const COMMUNITIES = [
     life: {
       go: [["Richmond Hill GO", 6], ["Langstaff GO", 8]],
       hwy: [["404", "Major Mackenzie / Hwy 7", 5], ["407", "Yonge / Bayview", 7]],
-      grocery: [["Btrust", "9019 Bayview Ave", 5], ["T&T 大统华", "9255 Woodbine Ave", 6], ["T&T 大统华", "9625 Yonge St", 7], ["H Mart", "9737 Yonge St", 8]],
+      grocery: [["Btrust", "9019 Bayview Ave", 5], ["T&T 大统华", "9255 Woodbine Ave", 6], ["T&T 大统华", "9625 Yonge St", 7], ["H Mart", "9737 Yonge St", 8], ["建兴 FreshWay", "3275 Hwy 7", 10], ["Winco Food Mart", "3155 Hwy 7", 10]],
       plaza: [["时代广场 Times Square", 6], ["王府井 Wangfujing Mall", 6], ["Hillcrest Mall", 7], ["First Markham Place", 11], ["万锦市中心 Downtown Markham", 12]],
     },
   },
