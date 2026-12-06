@@ -278,8 +278,8 @@ a.hp-service:hover { background: var(--ivory); }
 }
 
 /* Hero region line — readable size, not a tiny eyebrow */
-.hp-hero-region { font-size: 1.5rem; letter-spacing: .2em; font-weight: 600; margin-bottom: 1.4rem; }
-@media (max-width: 700px) { .hp-hero-region { font-size: 1.1rem; letter-spacing: .12em; } }
+.hp-hero-region { font-size: 2rem; letter-spacing: .16em; font-weight: 600; margin-bottom: 1.4rem; }
+@media (max-width: 700px) { .hp-hero-region { font-size: 1.3rem; letter-spacing: .08em; } }
 
 /* ── HONORS (medal row under hero) ───────────────────────────────────────────── */
 .hp-honors { background: var(--ink); border-top: 1px solid rgba(184,149,90,.35); padding: 46px 0 42px; }
