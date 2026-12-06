@@ -33,6 +33,38 @@
 .cm-others { grid-template-columns: repeat(4, minmax(0, 1fr)); }
 .cm-missing { padding: 120px 2rem; text-align: center; }
 
+/* Schools */
+.cm-school-group { margin-bottom: 1rem; }
+.cm-school-label { font-size: .72rem; letter-spacing: .14em; text-transform: uppercase; color: var(--gold); font-weight: 600; margin-bottom: .5rem; }
+
+/* Everyday convenience */
+.cm-life-section { background: var(--paper); }
+.cm-life { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); border: 1px solid var(--line); background: var(--ivory); margin: 2.4rem 0 1rem; }
+.cm-life-col { padding: 1.6rem 1.5rem; border-right: 1px solid var(--line); }
+.cm-life-col:last-child { border-right: 0; }
+.cm-life-title { font-family: var(--serif-zh); font-size: 1.05rem; font-weight: 600; margin: 0 0 1rem; display: flex; align-items: center; gap: .55rem; }
+.cm-life-title i { color: var(--gold); font-size: .9rem; }
+.cm-life ul { list-style: none; margin: 0; padding: 0; }
+.cm-life li { display: flex; justify-content: space-between; align-items: baseline; gap: .8rem; padding: .6rem 0; border-top: 1px solid var(--line); font-size: .9rem; }
+.cm-life li:first-child { border-top: 0; }
+.cm-life li small { display: block; color: var(--muted); font-size: .75rem; margin-top: .15rem; }
+.cm-life li em { font-style: normal; color: var(--muted); white-space: nowrap; font-size: .82rem; }
+
+/* Market table */
+.cm-market-sub { color: var(--muted); margin: -0.6rem 0 2rem; }
+.cm-table-wrap { overflow-x: auto; border: 1px solid var(--line); margin-bottom: 1rem; }
+.cm-table { width: 100%; border-collapse: collapse; font-size: .92rem; min-width: 680px; }
+.cm-table th { text-align: left; font-size: .72rem; letter-spacing: .08em; color: var(--muted); font-weight: 600; padding: .9rem 1rem; border-bottom: 1px solid var(--line); background: var(--paper); white-space: nowrap; }
+.cm-table td { padding: .85rem 1rem; border-bottom: 1px solid var(--line); white-space: nowrap; }
+.cm-table tr:last-child td { border-bottom: 0; }
+.cm-row-all td { font-weight: 600; background: rgba(184,149,90,.08); }
+.cm-num, .cm-chg { font-variant-numeric: tabular-nums; }
+.cm-chg { font-weight: 600; }
+.cm-chg-up { color: #2f7d4f; }
+.cm-chg-down { color: #b0412e; }
+.cm-chg-flat { color: var(--muted); }
+.cm-small { color: var(--gold); margin-left: .2rem; }
+
 /* Homepage community grid: 4 per row */
 .hp-communities { grid-template-columns: repeat(4, minmax(0, 1fr)); }
 
@@ -40,9 +72,15 @@
   .cm-grid { grid-template-columns: minmax(0, 1fr); gap: 3rem; }
   .cm-cards { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .cm-others, .hp-communities { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .cm-life { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .cm-life-col:nth-child(2) { border-right: 0; }
+  .cm-life-col:nth-child(-n+2) { border-bottom: 1px solid var(--line); }
 }
 @media (max-width: 700px) {
   .cm-hero { padding: 60px 0 56px; }
   .cm-back { margin-bottom: 2rem; }
   .cm-cards { grid-template-columns: minmax(0, 1fr); }
+  .cm-life { grid-template-columns: minmax(0, 1fr); }
+  .cm-life-col { border-right: 0; border-bottom: 1px solid var(--line); }
+  .cm-life-col:last-child { border-bottom: 0; }
 }

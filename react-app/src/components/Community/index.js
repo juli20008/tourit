@@ -4,12 +4,46 @@ import apiFetch from "../../utils/apiFetch";
 import setSeo from "../../utils/seo";
 import { useT } from "../../utils/lang";
 import COMMUNITIES, { mapUrlFor } from "../../data/communities";
+import { MARKET, PERIOD, HOME_TYPES, SMALL_SAMPLE } from "../../data/market";
 import "../../css/home.css";
 import "../../css/community.css";
 
 const CALENDLY_URL = "https://calendly.com/julie-li-realtor/";
 const ext = { target: "_blank", rel: "noopener noreferrer" };
 const fmtPrice = (p) => (p ? `$${Number(p).toLocaleString("en-CA")}` : "");
+const pct = (cur, base) => (base ? ((cur - base) / base) * 100 : null);
+
+function Change({ v }) {
+  if (v === null) return <span className="cm-chg">—</span>;
+  const cls = v > 0.05 ? "up" : v < -0.05 ? "down" : "flat";
+  return <span className={`cm-chg cm-chg-${cls}`}>{v > 0 ? "+" : ""}{v.toFixed(1)}%</span>;
+}
+
+function SchoolGroup({ title, items }) {
+  if (!items || !items.length) return null;
+  return (
+    <div className="cm-school-group">
+      <div className="cm-school-label">{title}</div>
+      <ul className="cm-schools">{items.map((s) => <li key={s}>{s}</li>)}</ul>
+    </div>
+  );
+}
+
+function LifeCol({ icon, title, rows, t }) {
+  return (
+    <div className="cm-life-col">
+      <h3 className="cm-life-title"><i className={`fa-solid ${icon}`} /> {title}</h3>
+      <ul>
+        {rows.map(([name, sub, mins]) => (
+          <li key={name + (sub || "")}>
+            <span>{name}{sub && <small>{sub}</small>}</span>
+            <em>{t(`约 ${mins} 分钟`, `~${mins} min`)}</em>
+          </li>
+        ))}
+      </ul>
+    </div>
+  );
+}
 
 export default function Community() {
   const { slug } = useParams();
@@ -71,11 +105,13 @@ export default function Community() {
               <p className="cm-block-text">{tr(c.homes)}</p>
             </div>
             <div className="cm-block">
-              <h3 className="cm-block-title">{t("周边学校", "Nearby schools")}</h3>
-              <ul className="cm-schools">{c.schools.map((s) => <li key={s}>{s}</li>)}</ul>
+              <h3 className="cm-block-title">{t("学区学校", "Designated schools")}</h3>
+              <SchoolGroup title={t("公立 YRDSB", "Public · YRDSB")} items={c.schools.public} />
+              <SchoolGroup title={t("天主教 YCDSB", "Catholic · YCDSB")} items={c.schools.catholic} />
+              <SchoolGroup title={t("可申请特色项目", "Application programs")} items={c.schools.programs} />
               <p className="cm-note">
-                {t("学区边界会调整，具体以 YRDSB 学区查询（School Locator）为准。",
-                   "School boundaries change; confirm with the YRDSB School Locator.")}
+                {t("根据 YRDSB / YCDSB 2026-27 学区边界整理。社区内不同街道对应的学校可能不同，具体地址请以两个教育局的 School Locator 为准。",
+                   "Based on YRDSB / YCDSB 2026-27 boundaries. Schools vary by street within a community; confirm an address with each board's School Locator.")}
               </p>
             </div>
           </div>
@@ -90,6 +126,73 @@ export default function Community() {
               </li>
             ))}
           </ol>
+        </div>
+      </section>
+
+      {/* ── Everyday convenience ── */}
+      <section className="hp-section cm-life-section">
+        <div className="hp-inner">
+          <p className="hp-eyebrow">{t("生活便利", "Getting around")}</p>
+          <h2 className="hp-h2">{t("交通与购物", "Transit & shopping")}</h2>
+          <div className="cm-life">
+            <LifeCol t={t} icon="fa-train" title={t("GO 火车站", "GO stations")}
+              rows={c.life.go.map(([n, m]) => [n, null, m])} />
+            <LifeCol t={t} icon="fa-road" title={t("上高速", "Highways")}
+              rows={c.life.hwy.map(([h, ramp, m]) => [`Hwy ${h}`, `@ ${ramp}`, m])} />
+            <LifeCol t={t} icon="fa-basket-shopping" title={t("华人超市", "Asian supermarkets")}
+              rows={c.life.grocery} />
+            <LifeCol t={t} icon="fa-store" title={t("商场 / Plaza", "Malls & plazas")}
+              rows={c.life.plaza.map(([n, m]) => [n, null, m])} />
+          </div>
+          <p className="cm-note">{t("从社区中心开车、不堵车时的估算时间。", "Estimated drive times from the community centre, without traffic.")}</p>
+        </div>
+      </section>
+
+      {/* ── Market snapshot (city-level) ── */}
+      <section className="hp-section">
+        <div className="hp-inner">
+          <p className="hp-eyebrow">{t("市场行情", "Market snapshot")}</p>
+          <h2 className="hp-h2">{t(`${c.city[0]} ${PERIOD.zh}成交数据`, `${c.city[1]} · ${PERIOD.en}`)}</h2>
+          <p className="cm-market-sub">
+            {t(`${c.city[0]}全市数据（不是 ${c.zh} 单个社区），按房型统计。`,
+               `City-wide ${c.city[1]} figures by home type (not ${c.en} alone).`)}
+          </p>
+          <div className="cm-table-wrap">
+            <table className="cm-table">
+              <thead>
+                <tr>
+                  <th>{t("房型", "Type")}</th>
+                  <th>{t("中位价", "Median")}</th>
+                  <th>{t(`比${PERIOD.prevZh}`, `vs ${PERIOD.prevEn}`)}</th>
+                  <th>{t(`比${PERIOD.yoyZh}`, `vs ${PERIOD.yoyEn}`)}</th>
+                  <th>{t("成交套数", "Sales")}</th>
+                  <th>{t("成交价/挂牌价", "Avg SP/LP")}</th>
+                  <th>{t("平均在市天数", "Avg LDOM")}</th>
+                </tr>
+              </thead>
+              <tbody>
+                {HOME_TYPES.map(([key, zh, en]) => {
+                  const r = MARKET[c.city[1]][key];
+                  const [sales, med, splp, dom] = r.cur;
+                  return (
+                    <tr key={key} className={key === "all" ? "cm-row-all" : ""}>
+                      <td>{t(zh, en)}{sales < SMALL_SAMPLE && <sup className="cm-small">*</sup>}</td>
+                      <td className="cm-num">{fmtPrice(med)}</td>
+                      <td><Change v={pct(med, r.prev)} /></td>
+                      <td><Change v={pct(med, r.yoy)} /></td>
+                      <td className="cm-num">{sales}</td>
+                      <td className="cm-num">{splp}%</td>
+                      <td className="cm-num">{dom}</td>
+                    </tr>
+                  );
+                })}
+              </tbody>
+            </table>
+          </div>
+          <p className="cm-note">
+            {t(`* 成交少于 ${SMALL_SAMPLE} 套，中位价波动大，仅供参考。数据来源：TRREB Market Watch（${PERIOD.zh}）。`,
+               `* Fewer than ${SMALL_SAMPLE} sales; the median can swing widely. Source: TRREB Market Watch (${PERIOD.en}).`)}
+          </p>
         </div>
       </section>
 

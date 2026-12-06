@@ -1,8 +1,10 @@
 // Featured communities (homepage "重点社区" + /community/:slug pages).
 // Text pairs are [中文, English]. `match` = values of the listing `neighborhood`
 // field (Realm "Community") counted as this community. `center` = map centre.
-// School names are nearby schools for orientation only — boundaries change,
-// so pages tell visitors to confirm with the YRDSB school locator.
+// schools: designated (catchment) schools from the YRDSB and YCDSB boundary
+// services for 2026-27, sampled across each community (Dec 2026). programs =
+// regional application programs (IB / Arts) whose boundary covers the area.
+// life: free-flow drive minutes from the community centre (OSRM), POIs from OSM.
 
 const COMMUNITIES = [
   {
@@ -20,7 +22,13 @@ const COMMUNITIES = [
       [["生活便利", "Everyday convenience"], ["靠近 Markville 商圈、超市和华人餐厅，开车到 404 / 407 高速都很方便。", "Close to the Markville shopping area, supermarkets and Chinese restaurants, with easy access to Highways 404 and 407."]],
     ],
     homes: ["以 2000 年后建成的独立屋、半独立和联排为主，户型方正。", "Mostly post-2000 detached homes, semis and townhouses with practical layouts."],
-    schools: ["Pierre Elliott Trudeau HS", "Beckett Farm PS", "Castlemore PS", "Stonebridge PS"],
+    schools: { public: ["Castlemore PS", "Beckett Farm PS", "Stonebridge PS", "Pierre Elliott Trudeau HS"], catholic: ["All Saints CES", "St. Augustine CHS"], programs: ["Unionville HS（艺术 Arts）", "Milliken Mills HS（IB）"] },
+    life: {
+      go: [["Mount Joy GO", 6], ["Centennial GO", 6]],
+      hwy: [["404", "Elgin Mills / 16th Ave", 10], ["407", "Kennedy Rd", 9]],
+      grocery: [["Foody Mart", "5221 Hwy 7", 7], ["Fusion Supermarket", "8360 Kennedy Rd", 9], ["T&T 大统华", "8339 Kennedy Rd", 9]],
+      plaza: [["CF Markville", 7], ["王府井 Wangfujing Mall", 11], ["太古广场 Pacific Mall", 15]],
+    },
   },
   {
     slug: "angus-glen", zh: "Angus Glen", en: "Angus Glen", city: ["万锦", "Markham"],
@@ -37,7 +45,13 @@ const COMMUNITIES = [
       [["大户型住宅", "Larger homes"], ["以大面积独立屋为主，适合改善型家庭。", "Mostly larger detached homes, ideal for families moving up."]],
     ],
     homes: ["以大面积独立屋为主，也有部分联排。", "Mainly large detached homes, plus some townhouses."],
-    schools: ["Pierre Elliott Trudeau HS", "Unionville HS"],
+    schools: { public: ["Nokiidaa PS", "Pierre Elliott Trudeau HS"], catholic: ["St. Monica CES", "St. Augustine CHS"], programs: ["Unionville HS（艺术 Arts）", "Milliken Mills HS（IB）"] },
+    life: {
+      go: [["Mount Joy GO", 10], ["Richmond Hill GO", 11]],
+      hwy: [["404", "Elgin Mills / 16th Ave", 6], ["407", "Woodbine Ave", 10]],
+      grocery: [["T&T 大统华", "9255 Woodbine Ave", 7], ["Fusion Supermarket", "8360 Kennedy Rd", 10], ["FreshWay Foodmart", "3275 Hwy 7", 10]],
+      plaza: [["王府井 Wangfujing Mall", 6], ["时代广场 Times Square", 10], ["CF Markville", 11]],
+    },
   },
   {
     slug: "unionville", zh: "Unionville", en: "Unionville", city: ["万锦", "Markham"],
@@ -55,7 +69,13 @@ const COMMUNITIES = [
       [["艺术与学区", "Arts & schools"], ["区内高中设有知名艺术项目，Varley 美术馆也在老街上。", "The local high school is known for its arts program, and the Varley Art Gallery sits on Main Street."]],
     ],
     homes: ["从老街附近的传统独立屋到大地块住宅，房龄跨度大，选择多。", "From traditional homes near Main Street to large-lot properties, with a wide range of ages and styles."],
-    schools: ["Unionville HS", "Markville SS", "William Berczy PS", "Parkview PS"],
+    schools: { public: ["Parkview PS", "Unionville PS", "Markville SS", "Unionville HS"], catholic: ["St. John XXIII CES", "St. Matthew CES", "St. Augustine CHS"], programs: ["Unionville HS（艺术 Arts）", "Milliken Mills HS（IB）"] },
+    life: {
+      go: [["Unionville GO", 6], ["Centennial GO", 6]],
+      hwy: [["407", "Warden Ave", 6], ["404", "Major Mackenzie / Hwy 7", 10]],
+      grocery: [["T&T 大统华", "8339 Kennedy Rd", 4], ["Fusion Supermarket", "8360 Kennedy Rd", 4], ["Foody Mart", "5221 Hwy 7", 6], ["冠业 First Choice", "7866 Kennedy Rd", 6]],
+      plaza: [["CF Markville", 6], ["王府井 Wangfujing Mall", 9], ["太古广场 Pacific Mall", 10]],
+    },
   },
   {
     slug: "wismer", zh: "Wismer", en: "Wismer", city: ["万锦", "Markham"],
@@ -72,7 +92,13 @@ const COMMUNITIES = [
       [["家庭友好", "Family friendly"], ["公园、操场和社区设施完善，适合年轻家庭。", "Parks, playgrounds and amenities suit young families."]],
     ],
     homes: ["较新的独立屋、半独立和联排，价格相对友好。", "Newer detached homes, semis and townhouses at relatively accessible prices."],
-    schools: ["Bur Oak SS", "Wismer PS"],
+    schools: { public: ["Wismer PS", "John McCrae PS", "Donald Cousens PS", "Fred Varley PS", "Bur Oak SS"], catholic: ["San Lorenzo Ruiz CES", "St. Brother André CHS"], programs: ["Unionville HS（艺术 Arts）", "Milliken Mills HS（IB）"] },
+    life: {
+      go: [["Mount Joy GO", 4], ["Markham GO", 6]],
+      hwy: [["407", "Kennedy Rd / Markham Rd", 9], ["404", "Elgin Mills / 16th Ave", 11]],
+      grocery: [["Foody Mart", "5221 Hwy 7", 6], ["Fusion Supermarket", "8360 Kennedy Rd", 10], ["T&T 大统华", "8339 Kennedy Rd", 10], ["Sunny Foodmart", "7700 Markham Rd", 11]],
+      plaza: [["CF Markville", 7], ["王府井 Wangfujing Mall", 12], ["太古广场 Pacific Mall", 15]],
+    },
   },
   {
     slug: "rouge-woods", zh: "Rouge Woods", en: "Rouge Woods", city: ["列治文山", "Richmond Hill"],
@@ -89,7 +115,13 @@ const COMMUNITIES = [
       [["运动休闲", "Recreation"], ["靠近 Richmond Green 运动中心和大型公园。", "Close to Richmond Green Sports Centre and large parks."]],
     ],
     homes: ["以 1990 年代后建成的独立屋为主，也有联排。", "Mainly detached homes built from the 1990s on, plus townhouses."],
-    schools: ["Bayview SS (IB)", "Rouge Woods PS", "Silver Stream PS"],
+    schools: { public: ["Silver Stream PS", "Richmond Rose PS", "Redstone PS", "Bayview Hill ES", "Bayview SS", "Richmond Green SS"], catholic: ["Our Lady Help of Christians CES", "St. Joseph (Richmond Hill) CES", "Our Lady Queen of the World CA"], programs: ["Bayview SS（IB）", "Alexander Mackenzie HS（艺术 Arts）"] },
+    life: {
+      go: [["Richmond Hill GO", 5]],
+      hwy: [["404", "16th Ave / Elgin Mills", 5], ["407", "Bayview Ave", 9]],
+      grocery: [["T&T 大统华", "9625 Yonge St", 8], ["T&T 大统华", "9255 Woodbine Ave", 8], ["H Mart", "9737 Yonge St", 9], ["Btrust", "9019 Bayview Ave", 9]],
+      plaza: [["王府井 Wangfujing Mall", 8], ["时代广场 Times Square", 9], ["Hillcrest Mall", 10]],
+    },
   },
   {
     slug: "westbrook", zh: "Westbrook", en: "Westbrook", city: ["列治文山", "Richmond Hill"],
@@ -106,7 +138,13 @@ const COMMUNITIES = [
       [["成熟社区", "Established"], ["社区成熟稳定，邻里关系好。", "A stable, mature community with a strong neighbourhood feel."]],
     ],
     homes: ["以大面积独立屋为主，部分为定制豪宅。", "Mostly large detached homes, some custom-built."],
-    schools: ["Richmond Hill HS", "Westbrook PS"],
+    schools: { public: ["O.M. MacKillop PS", "Silver Pines PS", "Pleasantville PS", "Alexander Mackenzie HS", "Richmond Hill HS"], catholic: ["St. Mary Immaculate CES", "Father Henri J.M. Nouwen CES", "St. Theresa of Lisieux CHS"], programs: ["Alexander Mackenzie HS（IB / 艺术 Arts）"] },
+    life: {
+      go: [["Richmond Hill GO", 7]],
+      hwy: [["404", "Major Mackenzie", 11], ["407", "Bathurst / Yonge", 12]],
+      grocery: [["H Mart", "9737 Yonge St", 7], ["T&T 大统华", "9625 Yonge St", 7], ["Btrust", "9019 Bayview Ave", 13]],
+      plaza: [["Hillcrest Mall", 9]],
+    },
   },
   {
     slug: "observatory", zh: "Observatory", en: "Observatory", city: ["列治文山", "Richmond Hill"],
@@ -123,7 +161,13 @@ const COMMUNITIES = [
       [["新旧结合", "Old and new"], ["既有成熟老宅，也有近年新建的住宅。", "A mix of established homes and newer builds."]],
     ],
     homes: ["成熟独立屋与新建住宅并存，部分地块较大。", "Established detached homes alongside newer builds, some on larger lots."],
-    schools: ["Bayview SS (IB)"],
+    schools: { public: ["Sixteenth Avenue PS", "Walter Scott PS", "Bayview SS", "Langstaff SS"], catholic: ["St. Joseph (Richmond Hill) CES", "Our Lady Queen of the World CA"], programs: ["Bayview SS（IB）", "Alexander Mackenzie HS（IB / 艺术 Arts）"] },
+    life: {
+      go: [["Richmond Hill GO", 4], ["Langstaff GO", 9]],
+      hwy: [["407", "Yonge / Leslie", 8], ["404", "16th Ave", 8]],
+      grocery: [["T&T 大统华", "9625 Yonge St", 4], ["H Mart", "9737 Yonge St", 5], ["Btrust", "9019 Bayview Ave", 6]],
+      plaza: [["Hillcrest Mall", 6], ["时代广场 Times Square", 10]],
+    },
   },
   {
     slug: "bayview-hill", zh: "富豪山庄", en: "Bayview Hill", city: ["列治文山", "Richmond Hill"],
@@ -140,7 +184,13 @@ const COMMUNITIES = [
       [["社区设施", "Amenities"], ["Bayview Hill 社区中心和泳池，周边公园、球场齐全。", "Bayview Hill Community Centre and pool, plus parks and courts nearby."]],
     ],
     homes: ["以大地块定制豪宅和大面积独立屋为主。", "Mainly custom estate homes and large detached houses on big lots."],
-    schools: ["Bayview SS (IB)", "Bayview Hill ES"],
+    schools: { public: ["Bayview Hill ES", "Doncrest PS", "Bayview SS", "Thornlea SS"], catholic: ["St. Joseph (Richmond Hill) CES", "Christ the King CES", "Our Lady Queen of the World CA", "St. Robert CHS"], programs: ["Bayview SS（IB）", "Alexander Mackenzie HS（艺术 Arts）"] },
+    life: {
+      go: [["Richmond Hill GO", 6], ["Langstaff GO", 8]],
+      hwy: [["404", "Major Mackenzie / Hwy 7", 5], ["407", "Yonge / Bayview", 7]],
+      grocery: [["Btrust", "9019 Bayview Ave", 5], ["T&T 大统华", "9255 Woodbine Ave", 6], ["T&T 大统华", "9625 Yonge St", 7], ["H Mart", "9737 Yonge St", 8]],
+      plaza: [["时代广场 Times Square", 6], ["王府井 Wangfujing Mall", 6], ["Hillcrest Mall", 7]],
+    },
   },
 ];
 
