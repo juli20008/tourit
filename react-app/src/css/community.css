@@ -89,3 +89,29 @@
   .cm-life-col { border-right: 0; border-bottom: 1px solid var(--line); }
   .cm-life-col:last-child { border-bottom: 0; }
 }
+
+/* City trend mini chart */
+.cm-trend-card { background: var(--paper); border: 1px solid var(--line); padding: 1.4rem 1.6rem 1rem; margin-bottom: 1.6rem; }
+.ctc-head { display: flex; justify-content: space-between; align-items: baseline; gap: 1rem; flex-wrap: wrap; margin-bottom: .4rem; }
+.ctc-title { font-family: var(--serif-zh); font-size: 1.15rem; font-weight: 600; margin: 0; }
+.ctc-key { display: flex; gap: 1rem; font-size: .78rem; color: var(--muted); flex-wrap: wrap; }
+.ctc-key span { display: inline-flex; align-items: center; gap: .4rem; }
+.ctc-k { display: inline-block; width: 20px; border-top: 2.5px solid #2f6fd0; }
+.ctc-k.dashed { border-top: 2px dashed rgba(47,111,208,.6); }
+.ctc-k.dotted { border-top: 2px dotted #9a968d; }
+.ctc-plot { position: relative; }
+.ctc-svg { width: 100%; height: auto; display: block; touch-action: pan-y; }
+.ctc-peak { fill: #8a867d; font-size: 12px; font-family: Arial, sans-serif; font-weight: 600; }
+.ctc-end { font-size: 13px; font-weight: 700; font-family: Arial, sans-serif; }
+.ctc-tip { position: absolute; top: 6px; background: rgba(22,22,22,.94); color: #fff; padding: .55rem .75rem; font-size: .8rem; line-height: 1.6; pointer-events: none; white-space: nowrap; font-variant-numeric: tabular-nums; }
+.ctc-tip-prev { color: rgba(255,255,255,.7); }
+.ctc-tip .ctc-up { color: #7fd59c; } .ctc-tip .ctc-down { color: #f19a8a; }
+.ctc-foot { margin: .4rem 0 0; font-size: .9rem; color: var(--ink-2); }
+.ctc-up { color: #2f7d4f; } .ctc-down { color: #b0412e; }
+@media (max-width: 700px) { .cm-trend-card { padding: 1rem .8rem .8rem; } }
+.cm-trend-card { max-width: 760px; }
+@media (max-width: 700px) {
+  .ctc-svg .ydc-axis { font-size: 20px; }
+  .ctc-svg .ctc-peak, .ctc-svg .ctc-end { font-size: 21px; }
+  .ctc-tip { position: static; transform: none !important; margin-top: .5rem; white-space: normal; }
+}

@@ -6,6 +6,7 @@ import { useT } from "../../utils/lang";
 import COMMUNITIES, { mapUrlFor } from "../../data/communities";
 import { MARKET, PERIOD, HOME_TYPES, SMALL_SAMPLE } from "../../data/market";
 import { ratingFor, RATING_SOURCE } from "../../data/schoolRatings";
+import CityTrendChart from "./CityTrendChart";
 import "../../css/home.css";
 import "../../css/community.css";
 
@@ -171,6 +172,9 @@ export default function Community() {
             {t(`${c.city[0]}全市数据（不是 ${c.zh} 单个社区），按房型统计。`,
                `City-wide ${c.city[1]} figures by home type (not ${c.en} alone).`)}
           </p>
+          <div className="cm-trend-card">
+            <CityTrendChart cityEn={c.city[1]} t={t} />
+          </div>
           <div className="cm-table-wrap">
             <table className="cm-table">
               <thead>
