@@ -276,3 +276,7 @@ a.hp-service:hover { background: var(--ivory); }
   .ydc-svg { min-width: 680px; }
   .ydc-tip { position: static; transform: none !important; margin-top: .6rem; min-width: 0; font-size: .78rem; }
 }
+
+/* Hero region line — readable size, not a tiny eyebrow */
+.hp-hero-region { font-size: 1.15rem; letter-spacing: .22em; font-weight: 600; margin-bottom: 1.4rem; }
+@media (max-width: 700px) { .hp-hero-region { font-size: .95rem; letter-spacing: .16em; } }

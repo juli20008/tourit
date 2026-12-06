@@ -45,10 +45,6 @@ export default function Home() {
       dzh: "帮您出租房产、筛选优质租客，签约、收租、维修一站式管理，省心又安心。",
       den: "We lease your property, screen quality tenants, and handle leases, rent collection and repairs, worry-free.",
       czh: "咨询出租", cen: "Ask about leasing", href: CALENDLY_URL },
-    { icon: "fa-chart-line", zh: "投资规划", en: "Investment Planning",
-      dzh: "数据驱动决策，深度分析大多伦多各区涨幅潜力，助您实现资产增值。",
-      den: "Data-driven decisions: we analyse growth potential across GTA neighbourhoods to help your assets appreciate.",
-      czh: "咨询团队", cen: "Talk to our team", href: CALENDLY_URL },
   ];
 
   const reasons = [
@@ -81,7 +77,7 @@ export default function Home() {
               <span className="hp-hero-brand-note">TRREB Member</span>
             </div>
 
-            <p className="hp-eyebrow hp-eyebrow-light">
+            <p className="hp-eyebrow hp-eyebrow-light hp-hero-region">
               {t("万锦 · 列治文山 · 大多伦多", "Markham · Richmond Hill · Greater Toronto")}
             </p>
             <h1 className="hp-hero-title">
@@ -95,7 +91,7 @@ export default function Home() {
 
             <div className="hp-hero-actions">
               <Link to={MAP_URL} className="hp-btn hp-btn-solid">{t("开始找房", "Find a Home")}</Link>
-              <a href={DETACHED_REPORT_URL} {...ext} className="hp-btn hp-btn-line">{t("市场报告", "Market Report")}</a>
+              <a href="#market" className="hp-btn hp-btn-line">{t("市场报告", "Market Report")}</a>
               <a href={CALENDLY_URL} {...ext} className="hp-link-arrow hp-link-light">
                 {t("预约咨询", "Book a consultation")} <i className="fa-solid fa-arrow-right" />
               </a>
@@ -145,7 +141,7 @@ export default function Home() {
           <SectionHead
             eyebrow={t("服务", "Services")}
             title={t("我们的服务", "What We Do")}
-            sub={t("从找房到成交，从出租到投资，一个团队全程负责。", "From the first showing to closing, from leasing to investing: one team, start to finish.")}
+            sub={t("买房、卖房到出租管理，一个团队全程负责。", "Buying, selling and leasing: one team, start to finish.")}
           />
           <div className="hp-services">
             {services.map((s, i) => (
@@ -157,16 +153,6 @@ export default function Home() {
                 <span className="hp-link-arrow">{t(s.czh, s.cen)} <i className="fa-solid fa-arrow-right" /></span>
               </a>
             ))}
-            <div className="hp-service">
-              <span className="hp-service-no">05</span>
-              <i className="fa-solid fa-chart-column hp-service-icon" />
-              <h3 className="hp-service-title">{t("市场观察", "Market Insights")}</h3>
-              <p className="hp-service-desc">{t("大多伦多最新楼市数据与趋势，价格走势、成交数据一目了然。", "The latest GTA market data and trends: prices and sales at a glance.")}</p>
-              <span className="hp-service-links">
-                <a href={DETACHED_REPORT_URL} {...ext} className="hp-link-arrow">{t("独立屋市场", "Detached homes")} <i className="fa-solid fa-arrow-right" /></a>
-                <a href={CONDO_REPORT_URL} {...ext} className="hp-link-arrow">{t("公寓市场", "Condos")} <i className="fa-solid fa-arrow-right" /></a>
-              </span>
-            </div>
           </div>
         </div>
       </section>
