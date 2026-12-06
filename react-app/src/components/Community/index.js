@@ -130,17 +130,28 @@ export default function Community() {
               </p>
             </div>
           </div>
-          <ol className="hp-reasons">
-            {c.highlights.map(([title, text], i) => (
-              <li key={title[1]} className="hp-reason">
-                <span className="hp-reason-no">0{i + 1}</span>
-                <div>
-                  <h3 className="hp-reason-title">{tr(title)}</h3>
-                  <p className="hp-reason-desc">{tr(text)}</p>
-                </div>
-              </li>
+          <div className="cm-facilities">
+            <p className="hp-eyebrow">{t("周边设施", "Nearby facilities")}</p>
+            {[
+              ["hospital", "fa-hospital", "医院（设急诊）", "Hospital (ER)"],
+              ["park", "fa-tree", "公园", "Parks"],
+              ["library", "fa-book-open", "图书馆", "Libraries"],
+              ["centre", "fa-person-swimming", "社区中心", "Community centres"],
+            ].filter(([k]) => c.facilities?.[k]?.length).map(([k, icon, zh, en]) => (
+              <div key={k} className="cm-fac-group">
+                <h3 className="cm-fac-title"><i className={`fa-solid ${icon}`} /> {t(zh, en)}</h3>
+                <ul>
+                  {c.facilities[k].map(([nzh, nen, mins]) => (
+                    <li key={nen}>
+                      <span translate="no">{t(nzh, nen)}</span>
+                      <em>{t(`约 ${mins} 分钟`, `~${mins} min`)}</em>
+                    </li>
+                  ))}
+                </ul>
+              </div>
             ))}
-          </ol>
+            <p className="cm-note">{t("从社区中心开车、不堵车时的估算时间。", "Estimated drive times from the community centre, without traffic.")}</p>
+          </div>
         </div>
       </section>
 

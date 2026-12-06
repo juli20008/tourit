@@ -4,6 +4,7 @@
 // schools: designated (catchment) schools from the YRDSB and YCDSB boundary
 // services for 2026-27, sampled across each community (Dec 2026). programs =
 // regional application programs (IB / Arts) whose boundary covers the area.
+// facilities: hospital (with ER) / library / community centre / park — [zh, en, drive minutes].
 // life: free-flow drive minutes from the community centre (OSRM), POIs from OSM.
 
 const COMMUNITIES = [
@@ -23,6 +24,12 @@ const COMMUNITIES = [
     ],
     homes: ["以 2000 年后建成的独立屋、半独立和联排为主，户型方正。", "Mostly post-2000 detached homes, semis and townhouses with practical layouts."],
     schools: { public: ["Castlemore PS", "Beckett Farm PS", "Stonebridge PS", "Pierre Elliott Trudeau HS"], catholic: ["All Saints CES", "St. Augustine CHS"], programs: ["Unionville HS（艺术 Arts）", "Milliken Mills HS（IB）"] },
+    facilities: {
+      hospital: [["万锦 Markham Stouffville 医院", "Markham Stouffville Hospital", 13]],
+      library: [["Angus Glen 图书馆", "Angus Glen Library", 6], ["Unionville 图书馆", "Unionville Library", 8]],
+      centre: [["Centennial 社区中心", "Centennial Community Centre", 6], ["Angus Glen 社区中心", "Angus Glen Community Centre", 6]],
+      park: [["Berczy Park", "Berczy Park", 2], ["Monarch Park", "Monarch Park", 5], ["Toogood Pond Park", "Toogood Pond Park", 10]],
+    },
     life: {
       go: [["Mount Joy GO", 6], ["Centennial GO", 6]],
       hwy: [["404", "Elgin Mills / 16th Ave", 10], ["407", "Kennedy Rd", 9]],
@@ -46,6 +53,12 @@ const COMMUNITIES = [
     ],
     homes: ["以大面积独立屋为主，也有部分联排。", "Mainly large detached homes, plus some townhouses."],
     schools: { public: ["Nokiidaa PS", "Pierre Elliott Trudeau HS"], catholic: ["St. Monica CES", "St. Augustine CHS"], programs: ["Unionville HS（艺术 Arts）", "Milliken Mills HS（IB）"] },
+    facilities: {
+      hospital: [["万锦 Markham Stouffville 医院", "Markham Stouffville Hospital", 15]],
+      library: [["Angus Glen 图书馆", "Angus Glen Library", 2]],
+      centre: [["Angus Glen 社区中心", "Angus Glen Community Centre", 2], ["Victoria Square 社区中心", "Victoria Square Community Centre", 7]],
+      park: [["Berczy Park", "Berczy Park", 5], ["Toogood Pond Park", "Toogood Pond Park", 9]],
+    },
     life: {
       go: [["Mount Joy GO", 10], ["Richmond Hill GO", 11]],
       hwy: [["404", "Elgin Mills / 16th Ave", 6], ["407", "Woodbine Ave", 10]],
@@ -70,6 +83,12 @@ const COMMUNITIES = [
     ],
     homes: ["从老街附近的传统独立屋到大地块住宅，房龄跨度大，选择多。", "From traditional homes near Main Street to large-lot properties, with a wide range of ages and styles."],
     schools: { public: ["Parkview PS", "Unionville PS", "Markville SS", "Unionville HS"], catholic: ["St. John XXIII CES", "St. Matthew CES", "St. Augustine CHS"], programs: ["Unionville HS（艺术 Arts）", "Milliken Mills HS（IB）"] },
+    facilities: {
+      hospital: [["万锦 Markham Stouffville 医院", "Markham Stouffville Hospital", 14]],
+      library: [["Unionville 图书馆", "Unionville Library", 1]],
+      centre: [["Crosby 社区中心", "Crosby Community Centre", 1], ["Old Unionville Library 社区中心", "Old Unionville Library Community Centre", 1]],
+      park: [["Toogood Pond Park", "Toogood Pond Park", 4], ["Crosby Park", "Crosby Park", 1], ["Monarch Park", "Monarch Park", 5]],
+    },
     life: {
       go: [["Unionville GO", 6], ["Centennial GO", 6]],
       hwy: [["407", "Warden Ave", 6], ["404", "Major Mackenzie / Hwy 7", 10]],
@@ -93,6 +112,12 @@ const COMMUNITIES = [
     ],
     homes: ["较新的独立屋、半独立和联排，价格相对友好。", "Newer detached homes, semis and townhouses at relatively accessible prices."],
     schools: { public: ["Wismer PS", "John McCrae PS", "Donald Cousens PS", "Fred Varley PS", "Bur Oak SS"], catholic: ["San Lorenzo Ruiz CES", "St. Brother André CHS"], programs: ["Unionville HS（艺术 Arts）", "Milliken Mills HS（IB）"] },
+    facilities: {
+      hospital: [["万锦 Markham Stouffville 医院", "Markham Stouffville Hospital", 10]],
+      library: [["Markham Village 图书馆", "Markham Village Library", 8]],
+      centre: [["Mount Joy 社区中心", "Mount Joy Community Centre", 6], ["Centennial 社区中心", "Centennial Community Centre", 5]],
+      park: [["Wismer Park", "Wismer Park", 1], ["Ross Brown Park", "Ross Brown Park", 2], ["Mount Joy Park", "Mount Joy Park", 6]],
+    },
     life: {
       go: [["Mount Joy GO", 4], ["Markham GO", 6]],
       hwy: [["407", "Kennedy Rd / Markham Rd", 9], ["404", "Elgin Mills / 16th Ave", 11]],
@@ -116,6 +141,12 @@ const COMMUNITIES = [
     ],
     homes: ["以 1990 年代后建成的独立屋为主，也有联排。", "Mainly detached homes built from the 1990s on, plus townhouses."],
     schools: { public: ["Silver Stream PS", "Richmond Rose PS", "Redstone PS", "Bayview Hill ES", "Bayview SS", "Richmond Green SS"], catholic: ["Our Lady Help of Christians CES", "St. Joseph (Richmond Hill) CES", "Our Lady Queen of the World CA"], programs: ["Bayview SS（IB）", "Alexander Mackenzie HS（艺术 Arts）"] },
+    facilities: {
+      hospital: [["Mackenzie Health 列治文山医院", "Mackenzie Health Richmond Hill", 9]],
+      library: [["Richmond Green 图书馆", "Richmond Green Library", 7], ["列治文山中央图书馆", "Richmond Hill Central Library", 8]],
+      centre: [["Bayview Hill 社区中心及泳池", "Bayview Hill Community Centre & Pool", 5]],
+      park: [["Richmond Green 运动公园", "Richmond Green Sports Park", 7], ["Headwaters Community Park", "Headwaters Community Park", 5]],
+    },
     life: {
       go: [["Richmond Hill GO", 5]],
       hwy: [["404", "16th Ave / Elgin Mills", 5], ["407", "Bayview Ave", 9]],
@@ -139,6 +170,12 @@ const COMMUNITIES = [
     ],
     homes: ["以大面积独立屋为主，部分为定制豪宅。", "Mostly large detached homes, some custom-built."],
     schools: { public: ["O.M. MacKillop PS", "Silver Pines PS", "Pleasantville PS", "Alexander Mackenzie HS", "Richmond Hill HS"], catholic: ["St. Mary Immaculate CES", "Father Henri J.M. Nouwen CES", "St. Theresa of Lisieux CHS"], programs: ["Alexander Mackenzie HS（IB / 艺术 Arts）"] },
+    facilities: {
+      hospital: [["Mackenzie Health 列治文山医院", "Mackenzie Health Richmond Hill", 6]],
+      library: [["列治文山中央图书馆", "Richmond Hill Central Library", 7]],
+      centre: [["Elgin West 社区中心及泳池", "Elgin West Community Centre & Pool", 5]],
+      park: [["Mill Pond Park", "Mill Pond Park", 4], ["Tollbar Park", "Tollbar Park", 5]],
+    },
     life: {
       go: [["Richmond Hill GO", 7]],
       hwy: [["404", "Major Mackenzie", 11], ["407", "Bathurst / Yonge", 12]],
@@ -162,6 +199,12 @@ const COMMUNITIES = [
     ],
     homes: ["成熟独立屋与新建住宅并存，部分地块较大。", "Established detached homes alongside newer builds, some on larger lots."],
     schools: { public: ["Sixteenth Avenue PS", "Walter Scott PS", "Bayview SS", "Langstaff SS"], catholic: ["St. Joseph (Richmond Hill) CES", "Our Lady Queen of the World CA"], programs: ["Bayview SS（IB）", "Alexander Mackenzie HS（IB / 艺术 Arts）"] },
+    facilities: {
+      hospital: [["Mackenzie Health 列治文山医院", "Mackenzie Health Richmond Hill", 8]],
+      library: [["列治文山中央图书馆", "Richmond Hill Central Library", 7], ["Richvale 图书馆", "Richvale Library", 8]],
+      centre: [["Bayview Hill 社区中心及泳池", "Bayview Hill Community Centre & Pool", 5], ["Langstaff 社区中心", "Langstaff Community Centre", 7]],
+      park: [["David Dunlap 天文台公园", "David Dunlap Observatory Park", 5], ["Bayview Hill Park", "Bayview Hill Park", 5]],
+    },
     life: {
       go: [["Richmond Hill GO", 4], ["Langstaff GO", 9]],
       hwy: [["407", "Yonge / Leslie", 8], ["404", "16th Ave", 8]],
@@ -185,6 +228,12 @@ const COMMUNITIES = [
     ],
     homes: ["以大地块定制豪宅和大面积独立屋为主。", "Mainly custom estate homes and large detached houses on big lots."],
     schools: { public: ["Bayview Hill ES", "Doncrest PS", "Bayview SS", "Thornlea SS"], catholic: ["St. Joseph (Richmond Hill) CES", "Christ the King CES", "Our Lady Queen of the World CA", "St. Robert CHS"], programs: ["Bayview SS（IB）", "Alexander Mackenzie HS（艺术 Arts）"] },
+    facilities: {
+      hospital: [["Mackenzie Health 列治文山医院", "Mackenzie Health Richmond Hill", 10]],
+      library: [["列治文山中央图书馆", "Richmond Hill Central Library", 9]],
+      centre: [["Bayview Hill 社区中心及泳池", "Bayview Hill Community Centre & Pool", 2], ["Langstaff 社区中心", "Langstaff Community Centre", 7]],
+      park: [["Bayview Hill Park", "Bayview Hill Park", 2], ["David Hamilton Park", "David Hamilton Park", 3], ["Beaver Greenway", "Beaver Greenway", 5]],
+    },
     life: {
       go: [["Richmond Hill GO", 6], ["Langstaff GO", 8]],
       hwy: [["404", "Major Mackenzie / Hwy 7", 5], ["407", "Yonge / Bayview", 7]],

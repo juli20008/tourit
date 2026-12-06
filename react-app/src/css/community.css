@@ -115,3 +115,12 @@
   .ctc-svg .ctc-peak, .ctc-svg .ctc-end { font-size: 21px; }
   .ctc-tip { position: static; transform: none !important; margin-top: .5rem; white-space: normal; }
 }
+
+/* Nearby facilities (right column of overview) */
+.cm-facilities { border-top: 1px solid var(--line); padding-top: 1.6rem; }
+.cm-fac-group { margin-bottom: 1.6rem; }
+.cm-fac-title { font-family: var(--serif-zh); font-size: 1.1rem; font-weight: 600; margin: 0 0 .6rem; display: flex; align-items: center; gap: .6rem; }
+.cm-fac-title i { color: var(--gold); font-size: .95rem; width: 1.1rem; text-align: center; }
+.cm-fac-group ul { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--line); }
+.cm-fac-group li { display: flex; justify-content: space-between; gap: 1rem; padding: .6rem 0; border-bottom: 1px solid var(--line); font-size: .95rem; color: var(--ink-2); }
+.cm-fac-group li em { font-style: normal; color: var(--muted); font-size: .85rem; white-space: nowrap; }
