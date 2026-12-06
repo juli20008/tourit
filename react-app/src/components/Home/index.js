@@ -119,6 +119,19 @@ export default function Home() {
       {/* ── Featured communities ─────────────────────────────────────── */}
       <section className="hp-section hp-areas-section" id="communities">
         <div className="hp-inner">
+          <div className="hp-mapcard hp-mapcard-top">
+            <div className="hp-mapcard-text">
+              <p className="hp-eyebrow">{t("地图找房", "Map Search")}</p>
+              <h3 className="hp-mapcard-title">{t("在地图上看房源、看学区", "Browse homes and school zones on the map")}</h3>
+              <p className="hp-mapcard-sub">{t("万锦、列治文山在售与出租房源，价格一目了然；打开学区图层，房子属于哪个学区一看便知。",
+                "Listings for sale and lease across Markham and Richmond Hill, with a school-zone layer that shows which schools each home is in.")}</p>
+              <Link to={MAP_URL} className="hp-btn hp-btn-solid">{t("打开地图找房", "Open map search")} <i className="fa-solid fa-arrow-right" /></Link>
+            </div>
+            <Link to={MAP_URL} className="hp-mapcard-img" aria-label={t("打开地图找房", "Open map search")}>
+              <img src={mapPreview} alt={t("地图找房预览", "Map search preview")} loading="lazy" />
+              <span className="hp-mapcard-zoom"><i className="fa-solid fa-up-right-and-down-left-from-center" /></span>
+            </Link>
+          </div>
           <SectionHead
             eyebrow={t("重点社区", "Featured Communities")}
             title={t("重点社区介绍", "Neighbourhood Guides")}
@@ -134,19 +147,6 @@ export default function Home() {
                 <i className="fa-solid fa-arrow-right hp-area-arrow" />
               </Link>
             ))}
-          </div>
-          <div className="hp-mapcard">
-            <div className="hp-mapcard-text">
-              <p className="hp-eyebrow">{t("地图找房", "Map Search")}</p>
-              <h3 className="hp-mapcard-title">{t("在地图上看房源、看学区", "Browse homes and school zones on the map")}</h3>
-              <p className="hp-mapcard-sub">{t("万锦、列治文山在售与出租房源，价格一目了然；打开学区图层，房子属于哪个学区一看便知。",
-                "Listings for sale and lease across Markham and Richmond Hill, with a school-zone layer that shows which schools each home is in.")}</p>
-              <Link to={MAP_URL} className="hp-btn hp-btn-solid">{t("打开地图找房", "Open map search")} <i className="fa-solid fa-arrow-right" /></Link>
-            </div>
-            <Link to={MAP_URL} className="hp-mapcard-img" aria-label={t("打开地图找房", "Open map search")}>
-              <img src={mapPreview} alt={t("地图找房预览", "Map search preview")} loading="lazy" />
-              <span className="hp-mapcard-zoom"><i className="fa-solid fa-up-right-and-down-left-from-center" /></span>
-            </Link>
           </div>
         </div>
       </section>
