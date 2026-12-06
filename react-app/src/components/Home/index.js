@@ -115,6 +115,28 @@ export default function Home() {
         </div>
       </section>
 
+      {/* ── Featured communities ─────────────────────────────────────── */}
+      <section className="hp-section hp-areas-section" id="communities">
+        <div className="hp-inner">
+          <SectionHead
+            eyebrow={t("重点社区", "Featured Communities")}
+            title={t("重点社区介绍", "Neighbourhood Guides")}
+            sub={t("我们最熟悉的万锦和列治文山社区，点开查看学区、配套和在售房源。",
+                   "The Markham and Richmond Hill communities we know best. Open one for schools, amenities and current listings.")}
+          />
+          <div className="hp-areas hp-communities">
+            {COMMUNITIES.map((c) => (
+              <Link key={c.slug} to={`/community/${c.slug}`} className="hp-area">
+                <span className="hp-area-tag">{t(c.city[0], c.city[1])} · {t(c.tag[0], c.tag[1])}</span>
+                <span className="hp-area-name">{t(c.zh, c.en)}</span>
+                <span className="hp-area-en">{c.zh !== c.en ? t(c.en, c.zh) : ""}</span>
+                <i className="fa-solid fa-arrow-right hp-area-arrow" />
+              </Link>
+            ))}
+          </div>
+        </div>
+      </section>
+
       {/* ── Services ─────────────────────────────────────────────────── */}
       <section className="hp-section">
         <div className="hp-inner">
@@ -185,28 +207,6 @@ export default function Home() {
               </li>
             ))}
           </ol>
-        </div>
-      </section>
-
-      {/* ── Featured communities ─────────────────────────────────────── */}
-      <section className="hp-section hp-areas-section" id="communities">
-        <div className="hp-inner">
-          <SectionHead
-            eyebrow={t("重点社区", "Featured Communities")}
-            title={t("重点社区介绍", "Neighbourhood Guides")}
-            sub={t("我们最熟悉的万锦和列治文山社区，点开查看学区、配套和在售房源。",
-                   "The Markham and Richmond Hill communities we know best. Open one for schools, amenities and current listings.")}
-          />
-          <div className="hp-areas hp-communities">
-            {COMMUNITIES.map((c) => (
-              <Link key={c.slug} to={`/community/${c.slug}`} className="hp-area">
-                <span className="hp-area-tag">{t(c.city[0], c.city[1])} · {t(c.tag[0], c.tag[1])}</span>
-                <span className="hp-area-name">{t(c.zh, c.en)}</span>
-                <span className="hp-area-en">{c.zh !== c.en ? t(c.en, c.zh) : ""}</span>
-                <i className="fa-solid fa-arrow-right hp-area-arrow" />
-              </Link>
-            ))}
-          </div>
         </div>
       </section>
 
