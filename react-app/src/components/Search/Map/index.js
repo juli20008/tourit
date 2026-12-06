@@ -278,6 +278,8 @@ const MapCore = withGoogleMap((props) => {
 				data.addListener('click', (e) => {
 					if (!schoolInfoRef.current) schoolInfoRef.current = new gm.InfoWindow();
 					const el = document.createElement('div');
+					el.setAttribute('translate', 'no');
+					el.className = 'notranslate';
 					el.style.cssText = 'font:600 13px/1.4 Arial,sans-serif;color:#111;padding:2px 4px';
 					el.textContent = e.feature.getProperty('school')
 						? e.feature.getProperty('name')
@@ -619,7 +621,7 @@ const MapCore = withGoogleMap((props) => {
 						</div>
 					)}
 					{hoverSchool && (
-						<div className="rounded-md bg-[rgba(15,23,42,0.85)] text-white px-2 py-1 text-[12px] font-semibold shadow">
+						<div translate="no" className="notranslate rounded-md bg-[rgba(15,23,42,0.85)] text-white px-2 py-1 text-[12px] font-semibold shadow">
 							{hoverSchool}
 						</div>
 					)}
