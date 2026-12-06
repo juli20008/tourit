@@ -208,7 +208,7 @@ def _generate_cover(line1, line2, line3, out_path):
 # first photo:  社区 / 432独立屋 / 2200尺 / 仅$1.36M
 # Noto Sans SC at Black weight, subset to ASCII + the fixed cover words (21 KB, OFL).
 _COVER_FONT = os.path.join(_ASSETS_DIR, "fonts", "NotoSansSC-Black-CoverSubset.ttf")
-_COVER_FONT_CHARS = set(chr(c) for c in range(0x20, 0x7f)) | set("独立屋半镇公寓尺仅月万室卫车库社区·")
+_COVER_FONT_CHARS = set(chr(c) for c in range(0x20, 0x7f)) | set("独立屋半镇公寓尺仅月万室卫车库社区·小学高中：")
 _COVER_W, _COVER_H = 1080, 1440
 
 
@@ -327,6 +327,21 @@ def _generate_quick_cover(photo_path, d, out_path, lang="zh"):
 
     sizes = [210, 190, 170, 220]
 
+    # Bottom two small lines: designated public elementary / high school + Fraser score
+    school_lines = []
+    try:
+        from .school_lookup import designated_public_schools
+        sch = designated_public_schools(d.get("lat"), d.get("lng")) or {}
+        labels = {"elem": ("Elementary" if lang == "en" else "公立小学"),
+                  "sec": ("High school" if lang == "en" else "公立高中")}
+        sep = ": " if lang == "en" else "："
+        for k in ("elem", "sec"):
+            if k in sch:
+                name, rating = sch[k]
+                school_lines.append(f"{labels[k]}{sep}{name}" + (f"  {rating:.1f}" if rating is not None else ""))
+    except Exception as _se:
+        print(f"[XHS quick] school lines skipped: {_se}")
+
     def place(lines_, base_sizes, first_center):
         # Gap between line centres uses BOTH lines' sizes, so a long line that got
         # shrunk to fit never overlaps a big line next to it.
@@ -339,7 +354,24 @@ def _generate_quick_cover(photo_path, d, out_path, lang="zh"):
             prev = f
 
     place(top, sizes[:2], 210)
-    place(bottom, sizes[2:], _COVER_H - 470)
+    place(bottom, sizes[2:], _COVER_H - 470 - (110 if school_lines else 0))
+
+    if school_lines:
+        _all = set("".join(school_lines))
+        small_path = _COVER_FONT if _all <= _COVER_FONT_CHARS else (_get_chinese_font(bold=True) or _COVER_FONT)
+        sf = ImageFont.truetype(small_path, 50)
+        line_h = 70
+        top_y = _COVER_H - 40 - line_h * len(school_lines)
+        band = Image.new("RGBA", (_COVER_W, _COVER_H - top_y + 20), (0, 0, 0, 0))
+        ImageDraw.Draw(band).rectangle([0, 0, _COVER_W, band.size[1]], fill=(0, 0, 0, 120))
+        img.paste(band, (0, top_y - 20), band)
+        draw = ImageDraw.Draw(img)
+        for i, text in enumerate(school_lines):
+            f = sf
+            while draw.textlength(text, font=f) > _COVER_W * 0.92 and f.size > 30:
+                f = ImageFont.truetype(small_path, f.size - 4)
+            draw.text((_COVER_W / 2, top_y + line_h * i + line_h / 2), text, font=f, fill="#FFFFFF",
+                      anchor="mm", stroke_width=3, stroke_fill="#000000")
 
     img.save(out_path, "JPEG", quality=92)
     return True
@@ -2133,7 +2165,7 @@ def _run_pipeline(job_id, mls_number, agent_id, cover_lines, flask_app, intro_by
                     "neighborhood", "municipality", "sqft", "above_grade_sqft", "bed",
                     "beds_above_grade", "basement_beds", "bath", "garage_spaces", "style",
                     "property_type", "transaction_type", "list_price", "description",
-                    "street", "street_name")}
+                    "street", "street_name", "lat", "lng")}
                 quick_narration = _build_quick_narration(quick_fields, lang=quick_lang)
                 import math as _qmath
                 _est = _estimate_speech_secs(quick_narration, quick_lang)
