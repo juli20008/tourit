@@ -32,6 +32,7 @@ from .api.ppt_video_routes import ppt_video_routes
 from .api.new_home_video_routes import new_home_video_routes
 from .api.scraper_routes import scraper_routes
 from .api.survey_routes import survey_routes
+from .api.school_routes import school_routes
 
 from .seeds import seed_commands
 
@@ -78,6 +79,7 @@ app.register_blueprint(service_area_routes, url_prefix='/api/service_areas')
 app.register_blueprint(channel_routes, url_prefix='/api/channels')
 app.register_blueprint(mls_agent_routes, url_prefix='/api/mls-agents')
 app.register_blueprint(mls_listing_routes, url_prefix='/api/listings')
+app.register_blueprint(school_routes, url_prefix='/api/schools')
 app.register_blueprint(xhs_routes, url_prefix='/api/xhs')
 app.register_blueprint(fbmp_routes, url_prefix='/api/fbmp')
 app.register_blueprint(live_tour_routes, url_prefix='/api/live-tours')

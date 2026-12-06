@@ -15,6 +15,18 @@ import Property from "../../Property";
 import PropertyPreviewList from "./PropertyPreviewList";
 import BottomSheet from "./BottomSheet";
 import { hydrateMlsListing } from "../../../utils/mlsListingHydrator";
+import apiFetch from "../../../utils/apiFetch";
+import { useT } from "../../../utils/lang";
+
+// ── School catchment overlay (YRDSB / YCDSB boundaries via /api/schools) ─────
+
+const SCHOOL_LAYERS = [
+  { key: 'public-elem',   zh: '公立小学',   en: 'Public elementary',   color: '#2563eb' },
+  { key: 'public-sec',    zh: '公立中学',   en: 'Public secondary',    color: '#7c3aed' },
+  { key: 'catholic-elem', zh: '天主教小学', en: 'Catholic elementary', color: '#b45309' },
+  { key: 'catholic-sec',  zh: '天主教中学', en: 'Catholic secondary',  color: '#be123c' },
+];
+const schoolGeoCache = {};  // layer key -> GeoJSON (boundaries change yearly)
 
 // ── Community boundary overlay (torontomls.net tile layer) ────────────────────
 
@@ -174,6 +186,13 @@ const MapCore = withGoogleMap((props) => {
 		const [isMobile, setIsMobile] = useState(() => window.innerWidth < 650);
 		const [activeLayer, setActiveLayer] = useState('communities');
 		const overlayRef = useRef(null);
+		const t = useT();
+		const [schoolLayer, setSchoolLayer] = useState(null);
+		const [schoolMenuOpen, setSchoolMenuOpen] = useState(false);
+		const [schoolLoading, setSchoolLoading] = useState(false);
+		const [hoverSchool, setHoverSchool] = useState(null);
+		const schoolDataRef = useRef(null);
+		const schoolInfoRef = useRef(null);
 
 		useEffect(() => {
 			if (!isProductionHost || googleReady) return;
@@ -223,6 +242,72 @@ const MapCore = withGoogleMap((props) => {
 			nativeMap.overlayMapTypes.push(layer);
 			overlayRef.current = layer;
 		}, [activeLayer]);
+
+		// Draw / swap / remove school catchment polygons
+		useEffect(() => {
+			if (!window.google?.maps) return;
+			const nativeMap = getNativeMap(mapRef);
+			if (!nativeMap) return;
+			const gm = window.google.maps;
+
+			if (schoolDataRef.current) { schoolDataRef.current.setMap(null); schoolDataRef.current = null; }
+			if (schoolInfoRef.current) { schoolInfoRef.current.close(); }
+			setHoverSchool(null);
+			if (!schoolLayer) return;
+
+			const cfg = SCHOOL_LAYERS.find((l) => l.key === schoolLayer);
+			let cancelled = false;
+			const draw = (geo) => {
+				if (cancelled) return;
+				const data = new gm.Data({ map: nativeMap });
+				data.addGeoJson(geo);
+				const base = { strokeColor: cfg.color, strokeWeight: 1.6, strokeOpacity: 0.9, fillColor: cfg.color, fillOpacity: 0.06, clickable: true, zIndex: 1 };
+				const pin = {
+					icon: {
+						path: gm.SymbolPath.CIRCLE, scale: 6, fillColor: cfg.color, fillOpacity: 1,
+						strokeColor: '#fff', strokeWeight: 2,
+					},
+					title: '', zIndex: 5,
+				};
+				data.setStyle((f) => (f.getProperty('school') ? { ...pin, title: f.getProperty('name') } : base));
+				data.addListener('mouseover', (e) => {
+					if (!e.feature.getProperty('school')) data.overrideStyle(e.feature, { fillOpacity: 0.2, strokeWeight: 2.6 });
+					setHoverSchool(e.feature.getProperty('name'));
+				});
+				data.addListener('mouseout', (e) => { data.revertStyle(e.feature); setHoverSchool(null); });
+				data.addListener('click', (e) => {
+					if (!schoolInfoRef.current) schoolInfoRef.current = new gm.InfoWindow();
+					const el = document.createElement('div');
+					el.style.cssText = 'font:600 13px/1.4 Arial,sans-serif;color:#111;padding:2px 4px';
+					el.textContent = e.feature.getProperty('school')
+						? e.feature.getProperty('name')
+						: `${t('学区：', 'Zone: ')}${e.feature.getProperty('name')}`;
+					const addr = e.feature.getProperty('address');
+					if (addr) {
+						const a = document.createElement('div');
+						a.style.cssText = 'font-weight:400;color:#555;font-size:12px;margin-top:2px';
+						a.textContent = addr;
+						el.appendChild(a);
+					}
+					schoolInfoRef.current.setContent(el);
+					schoolInfoRef.current.setPosition(e.latLng);
+					schoolInfoRef.current.open(nativeMap);
+				});
+				schoolDataRef.current = data;
+			};
+
+			if (schoolGeoCache[schoolLayer]) {
+				draw(schoolGeoCache[schoolLayer]);
+			} else {
+				setSchoolLoading(true);
+				apiFetch(`/api/schools/boundaries/${schoolLayer}`)
+					.then((r) => (r.ok ? r.json() : Promise.reject(r.status)))
+					.then((geo) => { schoolGeoCache[schoolLayer] = geo; draw(geo); })
+					.catch(() => { if (!cancelled) setSchoolLayer(null); })
+					.finally(() => { if (!cancelled) setSchoolLoading(false); });
+			}
+			return () => { cancelled = true; };
+		}, [schoolLayer]);
 
 		// Build a fresh supercluster index whenever the marker list changes.
 		const supercluster = useMemo(() => {
@@ -494,6 +579,50 @@ const MapCore = withGoogleMap((props) => {
 							{label}
 						</button>
 					))}
+				</div>
+				{/* School catchment layer — below the MLS toggles */}
+				<div className="absolute top-11 right-3 z-10 flex flex-col items-end gap-1" translate="no">
+					<button
+						onClick={() => setSchoolMenuOpen((o) => !o)}
+						className={`rounded-md border px-2 py-1 text-[11px] font-semibold shadow-sm transition flex items-center gap-1
+							${schoolLayer
+								? 'bg-[#1e293b] text-white border-[#1e293b]'
+								: 'bg-white text-[#2d2d2d] border-[#d6d6d0] hover:bg-[#f1f5f9]'}`}
+					>
+						<i className="fa-solid fa-graduation-cap" />
+						{schoolLayer
+							? (() => { const l = SCHOOL_LAYERS.find((x) => x.key === schoolLayer); return t(l.zh, l.en); })()
+							: t('学区', 'School zones')}
+						{schoolLoading && <i className="fa-solid fa-spinner fa-spin" />}
+						<i className={`fa-solid fa-chevron-${schoolMenuOpen ? 'up' : 'down'} text-[9px]`} />
+					</button>
+					{schoolMenuOpen && (
+						<div className="rounded-md border border-[#d6d6d0] bg-white shadow-md py-1 text-[12px] min-w-[150px]">
+							{SCHOOL_LAYERS.map((l) => (
+								<button
+									key={l.key}
+									onClick={() => { setSchoolLayer(l.key); setSchoolMenuOpen(false); }}
+									className={`w-full text-left px-3 py-1.5 flex items-center gap-2 hover:bg-[#f1f5f9] ${schoolLayer === l.key ? 'font-bold' : ''}`}
+								>
+									<span style={{ width: 10, height: 10, borderRadius: 2, border: `2px solid ${l.color}`, background: `${l.color}22` }} />
+									{t(l.zh, l.en)}
+								</button>
+							))}
+							{schoolLayer && (
+								<button
+									onClick={() => { setSchoolLayer(null); setSchoolMenuOpen(false); }}
+									className="w-full text-left px-3 py-1.5 text-[#b91c1c] hover:bg-[#fef2f2] border-t border-[#eee]"
+								>
+									{t('关闭学区', 'Hide school zones')}
+								</button>
+							)}
+						</div>
+					)}
+					{hoverSchool && (
+						<div className="rounded-md bg-[rgba(15,23,42,0.85)] text-white px-2 py-1 text-[12px] font-semibold shadow">
+							{hoverSchool}
+						</div>
+					)}
 				</div>
 				<GoogleMap
 					ref={mapRef}
