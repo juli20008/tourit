@@ -27,7 +27,7 @@ const COMMUNITIES = [
       go: [["Mount Joy GO", 6], ["Centennial GO", 6]],
       hwy: [["404", "Elgin Mills / 16th Ave", 10], ["407", "Kennedy Rd", 9]],
       grocery: [["Foody Mart", "5221 Hwy 7", 7], ["Fusion Supermarket", "8360 Kennedy Rd", 9], ["T&T 大统华", "8339 Kennedy Rd", 9]],
-      plaza: [["CF Markville", 7], ["新旺角 New Kennedy Square", 9], ["王府井 Wangfujing Mall", 11], ["First Markham Place", 13], ["太古广场 Pacific Mall", 15]],
+      plaza: [["CF Markville", 7], ["新旺角 New Kennedy Square", 9], ["王府井 Wangfujing Mall", 11], ["万锦市中心 Downtown Markham", 11], ["First Markham Place", 13], ["太古广场 Pacific Mall", 15]],
     },
   },
   {
@@ -50,7 +50,7 @@ const COMMUNITIES = [
       go: [["Mount Joy GO", 10], ["Richmond Hill GO", 11]],
       hwy: [["404", "Elgin Mills / 16th Ave", 6], ["407", "Woodbine Ave", 10]],
       grocery: [["T&T 大统华", "9255 Woodbine Ave", 7], ["Fusion Supermarket", "8360 Kennedy Rd", 10], ["FreshWay Foodmart", "3275 Hwy 7", 10]],
-      plaza: [["王府井 Wangfujing Mall", 6], ["First Markham Place", 9], ["时代广场 Times Square", 10], ["新旺角 New Kennedy Square", 10], ["CF Markville", 11]],
+      plaza: [["王府井 Wangfujing Mall", 6], ["First Markham Place", 9], ["时代广场 Times Square", 10], ["新旺角 New Kennedy Square", 10], ["万锦市中心 Downtown Markham", 10], ["CF Markville", 11]],
     },
   },
   {
@@ -74,7 +74,7 @@ const COMMUNITIES = [
       go: [["Unionville GO", 6], ["Centennial GO", 6]],
       hwy: [["407", "Warden Ave", 6], ["404", "Major Mackenzie / Hwy 7", 10]],
       grocery: [["T&T 大统华", "8339 Kennedy Rd", 4], ["Fusion Supermarket", "8360 Kennedy Rd", 4], ["Foody Mart", "5221 Hwy 7", 6], ["冠业 First Choice", "7866 Kennedy Rd", 6]],
-      plaza: [["新旺角 New Kennedy Square", 4], ["CF Markville", 6], ["First Markham Place", 8], ["王府井 Wangfujing Mall", 9], ["太古广场 Pacific Mall", 10]],
+      plaza: [["新旺角 New Kennedy Square", 4], ["CF Markville", 6], ["万锦市中心 Downtown Markham", 6], ["First Markham Place", 8], ["王府井 Wangfujing Mall", 9], ["太古广场 Pacific Mall", 10]],
     },
   },
   {
@@ -97,7 +97,7 @@ const COMMUNITIES = [
       go: [["Mount Joy GO", 4], ["Markham GO", 6]],
       hwy: [["407", "Kennedy Rd / Markham Rd", 9], ["404", "Elgin Mills / 16th Ave", 11]],
       grocery: [["Foody Mart", "5221 Hwy 7", 6], ["Fusion Supermarket", "8360 Kennedy Rd", 10], ["T&T 大统华", "8339 Kennedy Rd", 10], ["Sunny Foodmart", "7700 Markham Rd", 11]],
-      plaza: [["CF Markville", 7], ["新旺角 New Kennedy Square", 9], ["王府井 Wangfujing Mall", 12], ["First Markham Place", 14], ["太古广场 Pacific Mall", 15]],
+      plaza: [["CF Markville", 7], ["新旺角 New Kennedy Square", 9], ["王府井 Wangfujing Mall", 12], ["万锦市中心 Downtown Markham", 12], ["First Markham Place", 14], ["太古广场 Pacific Mall", 15]],
     },
   },
   {
@@ -189,7 +189,7 @@ const COMMUNITIES = [
       go: [["Richmond Hill GO", 6], ["Langstaff GO", 8]],
       hwy: [["404", "Major Mackenzie / Hwy 7", 5], ["407", "Yonge / Bayview", 7]],
       grocery: [["Btrust", "9019 Bayview Ave", 5], ["T&T 大统华", "9255 Woodbine Ave", 6], ["T&T 大统华", "9625 Yonge St", 7], ["H Mart", "9737 Yonge St", 8]],
-      plaza: [["时代广场 Times Square", 6], ["王府井 Wangfujing Mall", 6], ["Hillcrest Mall", 7], ["First Markham Place", 11]],
+      plaza: [["时代广场 Times Square", 6], ["王府井 Wangfujing Mall", 6], ["Hillcrest Mall", 7], ["First Markham Place", 11], ["万锦市中心 Downtown Markham", 12]],
     },
   },
 ];
