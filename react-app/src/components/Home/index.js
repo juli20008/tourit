@@ -5,6 +5,8 @@ import { Link } from "react-router-dom";
 import "../../css/home.css";
 import "../../css/community.css";
 import COMMUNITIES from "../../data/communities";
+import YorkDetachedChart from "./YorkDetachedChart";
+import mapPreview from "../../assets/map-preview.jpg";
 
 import houseBg     from "../../assets/house-bg.jpeg";
 import julie       from "../../assets/team/julie.jpg";
@@ -165,6 +167,39 @@ export default function Home() {
                 <a href={CONDO_REPORT_URL} {...ext} className="hp-link-arrow">{t("公寓市场", "Condos")} <i className="fa-solid fa-arrow-right" /></a>
               </span>
             </div>
+          </div>
+        </div>
+      </section>
+
+      {/* ── Market trend + map search ───────────────────────────────── */}
+      <section className="hp-section hp-market" id="market">
+        <div className="hp-inner">
+          <SectionHead
+            eyebrow={t("市场走势", "Market Trends")}
+            title={t("约克区独立屋房价走势", "York Region Detached Prices")}
+            sub={t("2026 年 1–11 月各市独立屋成交价，可切换均价 / 中位价，并与 2025 年同期对比。",
+                   "Detached sale prices by city, Jan–Nov 2026 — switch average / median and compare with 2025.")}
+          />
+          <div className="hp-chart-card">
+            <YorkDetachedChart t={t} />
+          </div>
+          <div className="hp-chart-links">
+            <a href={DETACHED_REPORT_URL} {...ext} className="hp-link-arrow">{t("完整独立屋市场报告", "Full detached report")} <i className="fa-solid fa-arrow-right" /></a>
+            <a href={CONDO_REPORT_URL} {...ext} className="hp-link-arrow">{t("公寓市场报告", "Condo report")} <i className="fa-solid fa-arrow-right" /></a>
+          </div>
+
+          <div className="hp-mapcard">
+            <div className="hp-mapcard-text">
+              <p className="hp-eyebrow">{t("地图找房", "Map Search")}</p>
+              <h3 className="hp-mapcard-title">{t("在地图上看房源、看学区", "Browse homes and school zones on the map")}</h3>
+              <p className="hp-mapcard-sub">{t("万锦、列治文山在售与出租房源，价格一目了然；打开学区图层，房子属于哪个学区一看便知。",
+                "Listings for sale and lease across Markham and Richmond Hill, with a school-zone layer that shows which schools each home is in.")}</p>
+              <Link to={MAP_URL} className="hp-btn hp-btn-solid">{t("打开地图找房", "Open map search")} <i className="fa-solid fa-arrow-right" /></Link>
+            </div>
+            <Link to={MAP_URL} className="hp-mapcard-img" aria-label={t("打开地图找房", "Open map search")}>
+              <img src={mapPreview} alt={t("地图找房预览", "Map search preview")} loading="lazy" />
+              <span className="hp-mapcard-zoom"><i className="fa-solid fa-up-right-and-down-left-from-center" /></span>
+            </Link>
           </div>
         </div>
       </section>

@@ -154,7 +154,7 @@ a.hp-service:hover { background: var(--ivory); }
 .hp-chip:hover { border-color: var(--gold); color: var(--gold-lt); }
 
 /* ── WHY ──────────────────────────────────────────────────────────────────────── */
-.hp-why { background: var(--ivory); }
+.hp-why { background: var(--sand); }
 .hp-why-inner { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1.2fr); gap: 4rem; align-items: start; }
 .hp-why-head { position: sticky; top: 110px; }
 .hp-reasons { margin: 0; padding: 0; list-style: none; border-top: 1px solid var(--line); }
@@ -226,4 +226,53 @@ a.hp-service:hover { background: var(--ivory); }
   .hp-contact { padding: 80px 0; }
   .hp-contact-inner { grid-template-columns: minmax(0, 1fr); gap: 3rem; }
   .hp-contact-qr { justify-self: start; }
+}
+
+/* ── MARKET TREND + MAP CARD ─────────────────────────────────────────────────── */
+.hp-market { background: var(--ivory); }
+.hp-chart-card { background: var(--paper); border: 1px solid var(--line); padding: 1.6rem 1.8rem 1.2rem; }
+.hp-chart-links { display: flex; gap: 2rem; flex-wrap: wrap; margin: 1.4rem 0 0; }
+.hp-mapcard { display: grid; grid-template-columns: minmax(0, .8fr) minmax(0, 1.2fr); gap: 3rem; align-items: center; margin-top: 4.5rem; }
+.hp-mapcard-title { font-family: var(--serif-zh); font-weight: 600; font-size: clamp(1.5rem, 2.4vw, 2rem); margin: 0 0 1rem; color: var(--ink); }
+.hp-mapcard-sub { color: var(--muted); line-height: 1.85; margin: 0 0 1.8rem; }
+.hp-mapcard-img { position: relative; display: block; border: 1px solid var(--line); overflow: hidden; box-shadow: 0 24px 50px rgba(22,22,22,.10); }
+.hp-mapcard-img img { display: block; width: 100%; transition: transform .6s; }
+.hp-mapcard-img:hover img { transform: scale(1.03); }
+.hp-mapcard-zoom { position: absolute; right: 14px; bottom: 14px; width: 38px; height: 38px; display: grid; place-items: center; background: var(--ink); color: #fff; font-size: .85rem; }
+
+/* York detached chart */
+.ydc-controls { display: flex; justify-content: flex-end; align-items: center; gap: 1.2rem; flex-wrap: wrap; margin-bottom: .6rem; }
+.ydc-check { display: flex; align-items: center; gap: .45rem; font-size: .88rem; color: var(--ink-2); cursor: pointer; }
+.ydc-check input { accent-color: var(--ink); width: 15px; height: 15px; }
+.ydc-seg { display: inline-flex; border: 1px solid var(--line); }
+.ydc-seg button { padding: .45rem 1.1rem; font-size: .85rem; font-weight: 600; color: var(--ink-2); background: transparent; }
+.ydc-seg button.on { background: var(--ink); color: #fff; }
+.ydc-plot { position: relative; }
+.ydc-svg { width: 100%; height: auto; display: block; touch-action: pan-y; }
+.ydc-grid { stroke: #ebe6dc; stroke-width: 1; }
+.ydc-axis { fill: #8a867d; font-size: 12px; font-family: Arial, sans-serif; }
+.ydc-cursor { stroke: #b8955a; stroke-width: 1; stroke-dasharray: 3 3; }
+.ydc-endlabel { font-size: 13px; font-weight: 700; font-family: Arial, sans-serif; cursor: pointer; }
+.ydc-tip { position: absolute; top: 8px; background: rgba(22,22,22,.94); color: #fff; padding: .7rem .85rem; font-size: .8rem; min-width: 230px; pointer-events: none; z-index: 2; }
+.ydc-tip-title { font-weight: 700; margin-bottom: .45rem; color: var(--gold-lt); }
+.ydc-tip-row { display: grid; grid-template-columns: 10px 1fr auto auto; gap: .5rem; align-items: center; padding: .12rem 0; }
+.ydc-dot { width: 9px; height: 9px; border-radius: 50%; }
+.ydc-tip-val { font-variant-numeric: tabular-nums; }
+.ydc-tip-chg { font-variant-numeric: tabular-nums; font-size: .74rem; min-width: 3.4rem; text-align: right; }
+.ydc-tip-chg.up { color: #7fd59c; } .ydc-tip-chg.down { color: #f19a8a; }
+.ydc-legend { display: flex; flex-wrap: wrap; gap: .4rem 1.2rem; border-top: 1px solid var(--line); padding-top: 1rem; margin-top: .6rem; }
+.ydc-legend button { display: inline-flex; align-items: center; gap: .45rem; font-size: .86rem; color: var(--ink-2); background: none; padding: .15rem 0; transition: opacity .2s; }
+.ydc-legend button.off { opacity: .35; }
+.ydc-legend button.on { font-weight: 700; color: var(--ink); }
+.ydc-swatch { width: 18px; height: 3px; border-radius: 2px; }
+.ydc-note { font-size: .78rem; color: var(--muted); margin: .8rem 0 0; line-height: 1.7; }
+@media (max-width: 1024px) {
+  .hp-mapcard { grid-template-columns: minmax(0, 1fr); gap: 2rem; }
+}
+@media (max-width: 700px) {
+  .hp-chart-card { padding: 1rem .6rem .8rem; }
+  .ydc-controls { justify-content: flex-start; }
+  .ydc-scroll { overflow-x: auto; -webkit-overflow-scrolling: touch; }
+  .ydc-svg { min-width: 680px; }
+  .ydc-tip { position: static; transform: none !important; margin-top: .6rem; min-width: 0; font-size: .78rem; }
 }
