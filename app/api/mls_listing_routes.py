@@ -688,6 +688,24 @@ def pin_index():
         return Response('{"pins":[]}', content_type='application/json')
 
 
+@mls_listing_routes.route("/community", methods=["GET"])
+def listings_in_community():
+    """Active listings whose Realm 'Community' (neighborhood) matches any ?name=
+    value (case-insensitive). Used by the /community/<slug> pages."""
+    names = [n.strip() for n in request.args.getlist("name") if n.strip()][:10]
+    if not names:
+        return jsonify({"listings": []})
+    rows = (
+        MlsListing.query
+        .filter(MlsListing.is_active_filter())
+        .filter(db.or_(*[MlsListing.neighborhood.ilike(n) for n in names]))
+        .order_by(MlsListing.updated_at.desc().nullslast())
+        .limit(24)
+        .all()
+    )
+    return jsonify({"listings": [r.to_map_pin_dict() for r in rows]})
+
+
 @mls_listing_routes.route("/nearby", methods=["GET"])
 def nearby_listings():
     try:

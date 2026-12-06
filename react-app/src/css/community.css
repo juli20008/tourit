@@ -1,0 +1,48 @@
+/* Community pages — builds on home.css tokens (.hp) */
+
+.cm-hero { background: var(--ink); color: #fff; padding: 90px 0 80px; }
+.cm-back { display: inline-flex; align-items: center; gap: .5rem; font-size: .78rem; letter-spacing: .14em; text-transform: uppercase; color: rgba(255,255,255,.6); margin-bottom: 3rem; }
+.cm-back:hover { color: var(--gold-lt); }
+.cm-title { font-family: var(--serif-zh); font-weight: 600; font-size: clamp(2.8rem, 6vw, 4.6rem); line-height: 1.05; margin: 0; color: #fff; letter-spacing: .02em; }
+.cm-title-en { font-family: "Playfair Display", serif; font-style: italic; font-size: clamp(1.2rem, 2.2vw, 1.7rem); color: var(--gold-lt); margin: .7rem 0 0; }
+.cm-tagline { font-size: 1.08rem; color: rgba(255,255,255,.75); margin: 1.6rem 0 0; max-width: 620px; line-height: 1.8; }
+
+.cm-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 5rem; align-items: start; }
+.cm-intro { font-size: 1.08rem; line-height: 2; color: var(--ink-2); margin: 0 0 2.6rem; }
+.cm-block { border-top: 1px solid var(--line); padding: 1.6rem 0; }
+.cm-block-title { font-family: var(--serif-zh); font-size: 1.15rem; font-weight: 600; margin: 0 0 .7rem; }
+.cm-block-text { margin: 0; color: var(--muted); line-height: 1.8; }
+.cm-schools { list-style: none; padding: 0; margin: 0 0 .8rem; display: flex; flex-wrap: wrap; gap: .5rem; }
+.cm-schools li { border: 1px solid var(--line); background: var(--paper); padding: .4rem .9rem; font-size: .88rem; }
+.cm-note { font-size: .8rem; color: var(--muted); margin: 0; }
+
+.cm-listings-section { background: var(--paper); }
+.cm-listings-head { display: flex; justify-content: space-between; align-items: flex-end; gap: 2rem; margin-bottom: 2.6rem; flex-wrap: wrap; }
+.cm-listings-head .hp-h2 { margin: 0; }
+.cm-empty { color: var(--muted); font-size: 1rem; line-height: 1.8; border: 1px solid var(--line); padding: 2rem; margin: 0; }
+.cm-cards { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.6rem; }
+.cm-card { display: block; border: 1px solid var(--line); background: var(--ivory); transition: border-color .25s; }
+.cm-card:hover { border-color: var(--gold); }
+.cm-card img, .cm-card-noimg { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; display: block; background: var(--line); }
+.cm-card-body { padding: 1.1rem 1.2rem 1.3rem; }
+.cm-card-price { font-family: var(--serif); font-size: 1.35rem; font-weight: 600; }
+.cm-card-meta { font-size: .85rem; color: var(--muted); margin: .35rem 0; }
+.cm-card-addr { font-size: .9rem; color: var(--ink-2); }
+
+.cm-band-sub { color: rgba(255,255,255,.65); margin: -0.8rem 0 0; max-width: 560px; line-height: 1.8; }
+.cm-others { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+.cm-missing { padding: 120px 2rem; text-align: center; }
+
+/* Homepage community grid: 4 per row */
+.hp-communities { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+
+@media (max-width: 1024px) {
+  .cm-grid { grid-template-columns: minmax(0, 1fr); gap: 3rem; }
+  .cm-cards { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .cm-others, .hp-communities { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 700px) {
+  .cm-hero { padding: 60px 0 56px; }
+  .cm-back { margin-bottom: 2rem; }
+  .cm-cards { grid-template-columns: minmax(0, 1fr); }
+}

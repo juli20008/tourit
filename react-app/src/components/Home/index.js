@@ -3,6 +3,8 @@ import setSeo from "../../utils/seo";
 import { useT } from "../../utils/lang";
 import { Link } from "react-router-dom";
 import "../../css/home.css";
+import "../../css/community.css";
+import COMMUNITIES from "../../data/communities";
 
 import houseBg     from "../../assets/house-bg.jpeg";
 import julie       from "../../assets/team/julie.jpg";
@@ -20,7 +22,13 @@ const ext = { target: "_blank", rel: "noopener noreferrer" };
 
 export default function Home() {
   const t = useT();
-  useEffect(() => { setSeo({ path: "/" }); }, []);
+  useEffect(() => {
+    setSeo({ path: "/" });
+    // /#communities (from a community page's "back" link) → scroll to that section
+    if (window.location.hash) {
+      setTimeout(() => document.getElementById(window.location.hash.slice(1))?.scrollIntoView(), 50);
+    }
+  }, []);
 
   const services = [
     { icon: "fa-house", zh: "买房置业", en: "Buy a Home",
@@ -56,14 +64,6 @@ export default function Home() {
       den: "Market analysis, sold-price comparisons and neighbourhood research help you make the smartest decision." },
   ];
 
-  const areas = [
-    { zh: "万锦", en: "Markham", tzh: "华人热门区", ten: "Popular with families" },
-    { zh: "列治文山", en: "Richmond Hill", tzh: "顶级学区", ten: "Top-ranked schools" },
-    { zh: "多伦多", en: "Toronto", tzh: "市中心核心", ten: "Downtown core" },
-    { zh: "北约克", en: "North York", tzh: "性价比之选", ten: "Great value" },
-    { zh: "旺市", en: "Vaughan", tzh: "新盘热区", ten: "New developments" },
-    { zh: "奥克维尔", en: "Oakville", tzh: "西区首选", ten: "Top west-end pick" },
-  ];
 
   return (
     <div className="hp" translate="no">
@@ -188,20 +188,21 @@ export default function Home() {
         </div>
       </section>
 
-      {/* ── Areas ────────────────────────────────────────────────────── */}
-      <section className="hp-section hp-areas-section">
+      {/* ── Featured communities ─────────────────────────────────────── */}
+      <section className="hp-section hp-areas-section" id="communities">
         <div className="hp-inner">
           <SectionHead
-            eyebrow={t("服务区域", "Areas")}
-            title={t("我们服务的社区", "Where We Work")}
-            sub={t("大多伦多全覆盖，深耕万锦与列治文山。", "Across the Greater Toronto Area, with deep roots in Markham and Richmond Hill.")}
+            eyebrow={t("重点社区", "Featured Communities")}
+            title={t("重点社区介绍", "Neighbourhood Guides")}
+            sub={t("我们最熟悉的万锦和列治文山社区，点开查看学区、配套和在售房源。",
+                   "The Markham and Richmond Hill communities we know best. Open one for schools, amenities and current listings.")}
           />
-          <div className="hp-areas">
-            {areas.map((a) => (
-              <Link key={a.en} to={MAP_URL} className="hp-area">
-                <span className="hp-area-tag">{t(a.tzh, a.ten)}</span>
-                <span className="hp-area-name">{t(a.zh, a.en)}</span>
-                <span className="hp-area-en">{t(a.en, "")}</span>
+          <div className="hp-areas hp-communities">
+            {COMMUNITIES.map((c) => (
+              <Link key={c.slug} to={`/community/${c.slug}`} className="hp-area">
+                <span className="hp-area-tag">{t(c.city[0], c.city[1])} · {t(c.tag[0], c.tag[1])}</span>
+                <span className="hp-area-name">{t(c.zh, c.en)}</span>
+                <span className="hp-area-en">{c.zh !== c.en ? t(c.en, c.zh) : ""}</span>
                 <i className="fa-solid fa-arrow-right hp-area-arrow" />
               </Link>
             ))}

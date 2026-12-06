@@ -22,6 +22,7 @@ import { initWhitelabel } from "./store/whitelabel";
 import About from "./components/About";
 import Home from "./components/Home";
 import Pricing from "./components/Pricing";
+import Community from "./components/Community";
 import SaveVideo from "./components/SaveVideo";
 import AgentLanding from "./components/AgentLanding";
 import PPTVideo from "./components/PPTVideo";
@@ -158,6 +159,9 @@ function App() {
 				</Route>
 				<Route path="/save-video" exact={true}>
 					<SaveVideo />
+				</Route>
+				<Route path="/community/:slug" exact={true}>
+					<Community />
 				</Route>
 				<Route path="/pricing" exact={true}>
 					<Pricing />

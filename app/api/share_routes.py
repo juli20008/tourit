@@ -276,7 +276,9 @@ def sitemap():
         (f"{base}/", None, "daily", "1.0"),
         (f"{base}/pricing", None, "weekly", "0.8"),
         (f"{base}/about", None, "monthly", "0.6"),
-    ]
+    ] + [(f"{base}/community/{slug}", None, "weekly", "0.8") for slug in (
+        "berczy", "angus-glen", "unionville", "wismer",
+        "rouge-woods", "westbrook", "observatory", "bayview-hill")]
     try:
         rows = (MlsListing.query
                 .filter(MlsListing.is_active_filter())
