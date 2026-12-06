@@ -35,6 +35,11 @@
 
 /* Schools */
 .cm-school-group { margin-bottom: 1rem; }
+.cm-rating { display: inline-block; margin-left: .5rem; font-size: .76rem; font-weight: 600; padding: .05rem .4rem; border-radius: 3px; font-variant-numeric: tabular-nums; }
+.cm-rating.hi { background: #e6f2ea; color: #2f7d4f; }
+.cm-rating.mid { background: #f6efdf; color: #8a6a2b; }
+.cm-rating.lo { background: #f7e6e2; color: #b0412e; }
+.cm-rating.na { background: transparent; color: var(--muted); font-weight: 400; }
 .cm-school-label { font-size: .72rem; letter-spacing: .14em; text-transform: uppercase; color: var(--gold); font-weight: 600; margin-bottom: .5rem; }
 
 /* Everyday convenience */

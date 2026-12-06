@@ -5,6 +5,7 @@ import setSeo from "../../utils/seo";
 import { useT } from "../../utils/lang";
 import COMMUNITIES, { mapUrlFor } from "../../data/communities";
 import { MARKET, PERIOD, HOME_TYPES, SMALL_SAMPLE } from "../../data/market";
+import { ratingFor, RATING_SOURCE } from "../../data/schoolRatings";
 import "../../css/home.css";
 import "../../css/community.css";
 
@@ -19,12 +20,24 @@ function Change({ v }) {
   return <span className={`cm-chg cm-chg-${cls}`}>{v > 0 ? "+" : ""}{v.toFixed(1)}%</span>;
 }
 
-function SchoolGroup({ title, items }) {
+function SchoolGroup({ title, items, rated, t }) {
   if (!items || !items.length) return null;
   return (
     <div className="cm-school-group">
       <div className="cm-school-label">{title}</div>
-      <ul className="cm-schools">{items.map((s) => <li key={s}>{s}</li>)}</ul>
+      <ul className="cm-schools" translate="no">
+        {items.map((s) => {
+          const r = rated ? ratingFor(s) : undefined;
+          return (
+            <li key={s}>
+              {s}
+              {rated && (r !== undefined
+                ? <span className={`cm-rating ${r >= 8 ? "hi" : r >= 6 ? "mid" : "lo"}`}>{r.toFixed(1)}/10</span>
+                : <span className="cm-rating na">{t("暂无评分", "No rating")}</span>)}
+            </li>
+          );
+        })}
+      </ul>
     </div>
   );
 }
@@ -106,10 +119,11 @@ export default function Community() {
             </div>
             <div className="cm-block">
               <h3 className="cm-block-title">{t("学区学校", "Designated schools")}</h3>
-              <SchoolGroup title={t("公立 YRDSB", "Public · YRDSB")} items={c.schools.public} />
-              <SchoolGroup title={t("天主教 YCDSB", "Catholic · YCDSB")} items={c.schools.catholic} />
-              <SchoolGroup title={t("可申请特色项目", "Application programs")} items={c.schools.programs} />
+              <SchoolGroup t={t} rated title={t("公立 YRDSB", "Public · YRDSB")} items={c.schools.public} />
+              <SchoolGroup t={t} rated title={t("天主教 YCDSB", "Catholic · YCDSB")} items={c.schools.catholic} />
+              <SchoolGroup t={t} title={t("可申请特色项目", "Application programs")} items={c.schools.programs} />
               <p className="cm-note">
+                {t(RATING_SOURCE.zh, RATING_SOURCE.en)}{" "}
                 {t("根据 YRDSB / YCDSB 2026-27 学区边界整理。社区内不同街道对应的学校可能不同，具体地址请以两个教育局的 School Locator 为准。",
                    "Based on YRDSB / YCDSB 2026-27 boundaries. Schools vary by street within a community; confirm an address with each board's School Locator.")}
               </p>
