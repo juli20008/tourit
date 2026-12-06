@@ -122,6 +122,7 @@ const NavBar = () => {
 						<LogoBrand agentName={whitelabelAgent?.username || null} agentPhoto={whitelabelAgent?.photo || null} />
 					</NavLink>
 					<div className="nav-rt">
+						<a href="https://xhslink.cn/o/41z8Y8lfD9V" target="_blank" rel="noopener noreferrer" className="btn-font-lt nav-desktop-only" translate="no">小红书</a>
 						<NavLink to="/pricing" exact={true} className="btn-font-lt nav-desktop-only">Pricing</NavLink>
 						<LangToggle />
 						{/* Desktop: full text button */}
@@ -179,6 +180,17 @@ const NavBar = () => {
 								<i className="fa-solid fa-tags mr-3 text-[#94a3b8]" />
 								Pricing
 							</NavLink>
+							<a
+								href="https://xhslink.cn/o/41z8Y8lfD9V"
+								target="_blank"
+								rel="noopener noreferrer"
+								className="nav-mobile-item"
+								translate="no"
+								onClick={() => setShowMobileMenu(false)}
+							>
+								<i className="fa-solid fa-book-open mr-3 text-[#94a3b8]" />
+								小红书
+							</a>
 						</div>
 					</>
 				)}
