@@ -188,7 +188,7 @@ const MapCore = withGoogleMap((props) => {
 		const overlayRef = useRef(null);
 		const t = useT();
 		const [schoolLayer, setSchoolLayer] = useState(null);
-		const [schoolMenuOpen, setSchoolMenuOpen] = useState(false);
+		const [schoolMenuOpen, setSchoolMenuOpen] = useState(true);  // stays open until 关闭学区
 		const [schoolLoading, setSchoolLoading] = useState(false);
 		const [hoverSchool, setHoverSchool] = useState(null);
 		const schoolDataRef = useRef(null);
@@ -585,7 +585,7 @@ const MapCore = withGoogleMap((props) => {
 				{/* School catchment layer — below the MLS toggles */}
 				<div className="absolute top-11 right-3 z-10 flex flex-col items-end gap-1" translate="no">
 					<button
-						onClick={() => setSchoolMenuOpen((o) => !o)}
+						onClick={() => setSchoolMenuOpen(true)}
 						className={`rounded-md border px-2 py-1 text-[11px] font-semibold shadow-sm transition flex items-center gap-1
 							${schoolLayer
 								? 'bg-[#1e293b] text-white border-[#1e293b]'
@@ -596,28 +596,26 @@ const MapCore = withGoogleMap((props) => {
 							? (() => { const l = SCHOOL_LAYERS.find((x) => x.key === schoolLayer); return t(l.zh, l.en); })()
 							: t('学区', 'School zones')}
 						{schoolLoading && <i className="fa-solid fa-spinner fa-spin" />}
-						<i className={`fa-solid fa-chevron-${schoolMenuOpen ? 'up' : 'down'} text-[9px]`} />
+						{!schoolMenuOpen && <i className="fa-solid fa-chevron-down text-[9px]" />}
 					</button>
 					{schoolMenuOpen && (
 						<div className="rounded-md border border-[#d6d6d0] bg-white shadow-md py-1 text-[12px] min-w-[150px]">
 							{SCHOOL_LAYERS.map((l) => (
 								<button
 									key={l.key}
-									onClick={() => { setSchoolLayer(l.key); setActiveLayer(null); setSchoolMenuOpen(false); }}
-									className={`w-full text-left px-3 py-1.5 flex items-center gap-2 hover:bg-[#f1f5f9] ${schoolLayer === l.key ? 'font-bold' : ''}`}
+									onClick={() => { setSchoolLayer(l.key); setActiveLayer(null); }}
+									className={`w-full text-left px-3 py-1.5 flex items-center gap-2 hover:bg-[#f1f5f9] ${schoolLayer === l.key ? 'font-bold bg-[#f1f5f9]' : ''}`}
 								>
 									<span style={{ width: 10, height: 10, borderRadius: 2, border: `2px solid ${l.color}`, background: `${l.color}22` }} />
 									{t(l.zh, l.en)}
 								</button>
 							))}
-							{schoolLayer && (
-								<button
-									onClick={() => { setSchoolLayer(null); setSchoolMenuOpen(false); }}
-									className="w-full text-left px-3 py-1.5 text-[#b91c1c] hover:bg-[#fef2f2] border-t border-[#eee]"
-								>
-									{t('关闭学区', 'Hide school zones')}
-								</button>
-							)}
+							<button
+								onClick={() => { setSchoolLayer(null); setSchoolMenuOpen(false); }}
+								className="w-full text-left px-3 py-1.5 text-[#b91c1c] hover:bg-[#fef2f2] border-t border-[#eee]"
+							>
+								{t('关闭学区', 'Hide school zones')}
+							</button>
 						</div>
 					)}
 					{hoverSchool && (
