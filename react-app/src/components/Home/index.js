@@ -6,6 +6,7 @@ import "../../css/home.css";
 import "../../css/community.css";
 import COMMUNITIES from "../../data/communities";
 import YorkDetachedChart from "./YorkDetachedChart";
+import Honors from "./Honors";
 import mapPreview from "../../assets/map-preview.jpg";
 
 import houseBg     from "../../assets/house-bg.jpeg";
@@ -112,6 +113,8 @@ export default function Home() {
           </div>
         </div>
       </section>
+
+      <Honors t={t} />
 
       {/* ── Featured communities ─────────────────────────────────────── */}
       <section className="hp-section hp-areas-section" id="communities">

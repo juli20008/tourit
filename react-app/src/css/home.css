@@ -280,3 +280,19 @@ a.hp-service:hover { background: var(--ivory); }
 /* Hero region line — readable size, not a tiny eyebrow */
 .hp-hero-region { font-size: 1.15rem; letter-spacing: .22em; font-weight: 600; margin-bottom: 1.4rem; }
 @media (max-width: 700px) { .hp-hero-region { font-size: .95rem; letter-spacing: .16em; } }
+
+/* ── HONORS (medal row under hero) ───────────────────────────────────────────── */
+.hp-honors { background: var(--ink); border-top: 1px solid rgba(184,149,90,.35); padding: 46px 0 42px; }
+.hp-honors-row { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 1.5rem; }
+.hp-honor { text-align: center; color: #fff; }
+.hp-honor-medal { position: relative; width: 84px; height: 84px; margin: 0 auto .9rem; display: grid; place-items: center; }
+.hp-honor-laurel { position: absolute; inset: 0; width: 100%; height: 100%; fill: var(--gold); opacity: .9; }
+.hp-honor-medal i { font-size: 1.5rem; color: var(--gold-lt); }
+.hp-honor-title { font-family: var(--serif-zh); font-weight: 600; font-size: 1.02rem; color: #fff; letter-spacing: .02em; }
+.hp-honor-sub { font-size: .76rem; color: rgba(255,255,255,.55); margin-top: .3rem; letter-spacing: .04em; }
+@media (max-width: 1024px) { .hp-honors-row { grid-template-columns: repeat(3, minmax(0, 1fr)); row-gap: 2rem; } }
+@media (max-width: 700px) {
+  .hp-honors { padding: 36px 0 30px; }
+  .hp-honors-row { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .hp-honor-medal { width: 70px; height: 70px; }
+}
