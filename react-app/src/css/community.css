@@ -16,7 +16,7 @@
 .cm-schools li { border: 1px solid var(--line); background: var(--paper); padding: .4rem .9rem; font-size: .88rem; }
 .cm-note { font-size: .8rem; color: var(--muted); margin: 0; }
 
-.cm-listings-section { background: var(--paper); }
+.cm-listings-section { background: var(--sand); }
 .cm-listings-head { display: flex; justify-content: space-between; align-items: flex-end; gap: 2rem; margin-bottom: 2.6rem; flex-wrap: wrap; }
 .cm-listings-head .hp-h2 { margin: 0; }
 .cm-empty { color: var(--muted); font-size: 1rem; line-height: 1.8; border: 1px solid var(--line); padding: 2rem; margin: 0; }
@@ -38,7 +38,7 @@
 .cm-school-label { font-size: .72rem; letter-spacing: .14em; text-transform: uppercase; color: var(--gold); font-weight: 600; margin-bottom: .5rem; }
 
 /* Everyday convenience */
-.cm-life-section { background: var(--paper); }
+.cm-life-section { background: var(--sand); }
 .cm-life { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); border: 1px solid var(--line); background: var(--ivory); margin: 2.4rem 0 1rem; }
 .cm-life-col { padding: 1.6rem 1.5rem; border-right: 1px solid var(--line); }
 .cm-life-col:last-child { border-right: 0; }
@@ -54,7 +54,7 @@
 .cm-market-sub { color: var(--muted); margin: -0.6rem 0 2rem; }
 .cm-table-wrap { overflow-x: auto; border: 1px solid var(--line); margin-bottom: 1rem; }
 .cm-table { width: 100%; border-collapse: collapse; font-size: .92rem; min-width: 680px; }
-.cm-table th { text-align: left; font-size: .72rem; letter-spacing: .08em; color: var(--muted); font-weight: 600; padding: .9rem 1rem; border-bottom: 1px solid var(--line); background: var(--paper); white-space: nowrap; }
+.cm-table th { text-align: left; font-size: .72rem; letter-spacing: .08em; color: var(--muted); font-weight: 600; padding: .9rem 1rem; border-bottom: 1px solid var(--line); background: var(--sand); white-space: nowrap; }
 .cm-table td { padding: .85rem 1rem; border-bottom: 1px solid var(--line); white-space: nowrap; }
 .cm-table tr:last-child td { border-bottom: 0; }
 .cm-row-all td { font-weight: 600; background: rgba(184,149,90,.08); }

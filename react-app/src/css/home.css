@@ -11,6 +11,7 @@
   --line: #e4ded3;
   --ivory: #faf8f4;
   --paper: #ffffff;
+  --sand: #f1ece2;
   --gold: #b8955a;
   --gold-lt: #e7d6b4;
   /* legacy names used by pricing.css */
@@ -133,7 +134,8 @@
   border-right: 1px solid var(--line); border-bottom: 1px solid var(--line);
   background: transparent; transition: background .3s;
 }
-a.hp-service:hover { background: var(--paper); }
+.hp-services-section { background: var(--sand); }
+a.hp-service:hover { background: var(--ivory); }
 .hp-service-no { position: absolute; top: 2.4rem; right: 2.4rem; font-family: var(--serif); font-size: .95rem; color: var(--gold); }
 .hp-service-icon { font-size: 1.35rem; color: var(--ink); margin-bottom: 2.2rem; }
 .hp-service-title { font-family: var(--serif-zh); font-size: 1.35rem; font-weight: 600; margin: 0 0 .9rem; color: var(--ink); }
@@ -152,8 +154,8 @@ a.hp-service:hover { background: var(--paper); }
 .hp-chip:hover { border-color: var(--gold); color: var(--gold-lt); }
 
 /* ── WHY ──────────────────────────────────────────────────────────────────────── */
-.hp-why { background: var(--paper); }
-.hp-why-inner { display: grid; grid-template-columns: minmax(0, .9fr) minmax(0, 1.3fr); gap: 5rem; align-items: start; }
+.hp-why { background: var(--ivory); }
+.hp-why-inner { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1.2fr); gap: 4rem; align-items: start; }
 .hp-why-head { position: sticky; top: 110px; }
 .hp-reasons { margin: 0; padding: 0; list-style: none; border-top: 1px solid var(--line); }
 .hp-reason { display: grid; grid-template-columns: 4rem 1fr; gap: 1rem; padding: 2.2rem 0; border-bottom: 1px solid var(--line); }
@@ -177,7 +179,7 @@ a.hp-service:hover { background: var(--paper); }
 .hp-area:hover .hp-area-arrow { opacity: 1; transform: none; }
 
 /* ── CONTACT ──────────────────────────────────────────────────────────────────── */
-.hp-contact { background: #0f0f0f; color: #fff; padding: 120px 0; }
+.hp-contact { background: var(--ink); color: #fff; padding: 120px 0; }
 .hp-contact-inner { display: grid; grid-template-columns: minmax(0, 1.4fr) auto; gap: 5rem; align-items: center; }
 .hp-contact-bay { height: 62px; width: auto; display: block; margin-bottom: 2.4rem; }
 .hp-contact-title { font-family: var(--serif-zh); font-weight: 600; font-size: clamp(2rem, 3.4vw, 2.8rem); margin: 0 0 1rem; color: #fff; }

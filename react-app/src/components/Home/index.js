@@ -138,7 +138,7 @@ export default function Home() {
       </section>
 
       {/* ── Services ─────────────────────────────────────────────────── */}
-      <section className="hp-section">
+      <section className="hp-section hp-services-section">
         <div className="hp-inner">
           <SectionHead
             eyebrow={t("服务", "Services")}
@@ -166,25 +166,6 @@ export default function Home() {
               </span>
             </div>
           </div>
-        </div>
-      </section>
-
-      {/* ── Search band ──────────────────────────────────────────────── */}
-      <section className="hp-band">
-        <div className="hp-inner hp-band-inner">
-          <div>
-            <p className="hp-eyebrow">{t("房源搜索", "Property Search")}</p>
-            <h2 className="hp-band-title">{t("在地图上找到您的下一个家", "Find your next home on the map")}</h2>
-            <div className="hp-chips">
-              <Link to={MAP_URL + "?type=house"} className="hp-chip">{t("独立屋", "Detached")}</Link>
-              <Link to={MAP_URL + "?type=condo"} className="hp-chip">{t("公寓", "Condo")}</Link>
-              <Link to={MAP_URL + "?type=townhouse"} className="hp-chip">{t("联排", "Townhouse")}</Link>
-              <Link to={MAP_URL + "?tx=rent"} className="hp-chip">{t("出租", "For Rent")}</Link>
-            </div>
-          </div>
-          <Link to={MAP_URL} className="hp-btn hp-btn-solid hp-btn-lg">
-            {t("打开地图找房", "Open map search")} <i className="fa-solid fa-arrow-right" />
-          </Link>
         </div>
       </section>
 
