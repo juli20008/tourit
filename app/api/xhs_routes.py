@@ -1083,6 +1083,10 @@ def proxy_download():
     resp = Response(stream_with_context(generate()), content_type=content_type)
     resp.headers['Content-Disposition'] = f'attachment; filename="{name}"'
     resp.headers['Cache-Control'] = 'no-store'
+    # The extension's 小红书 auto-fill script downloads the video from the
+    # publish page; these are our own public media files, so allow that origin.
+    if request.headers.get('Origin') == 'https://creator.xiaohongshu.com':
+        resp.headers['Access-Control-Allow-Origin'] = 'https://creator.xiaohongshu.com'
     return resp
 
 

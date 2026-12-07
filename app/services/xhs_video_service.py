@@ -248,7 +248,7 @@ def _cover_price(price, is_lease=False, lang="zh"):
     only = "Only " if lang == "en" else "仅"
     if is_lease:
         return f"{only}${int(p):,}/{'mo' if lang == 'en' else '月'}"
-    if p >= 1_000_000:
+    if p >= 999_500:                      # 999,999 would otherwise round to "$1,000K"
         return f"{only}${f'{p / 1_000_000:.2f}'.rstrip('0').rstrip('.')}M"
     return f"{only}${round(p / 1000):,}K"
 

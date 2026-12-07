@@ -506,3 +506,100 @@ def _apply_realm_props(listing, props):
         listing.above_grade_sqft = ag
         changed = True
     return changed
+
+
+# ── 小红书 auto-publish support (extension) ──────────────────────────────────
+_XHS_CITY_ZH = {"markham": "万锦", "richmond hill": "列治文山", "vaughan": "旺市", "toronto": "多伦多",
+                "aurora": "奥罗拉", "newmarket": "新市场", "whitchurch-stouffville": "士嘉堡", "oakville": "奥克维尔",
+                "mississauga": "密西沙加", "north york": "北约克", "scarborough": "士嘉堡"}
+
+
+def _xhs_title_and_tags(listing, lang):
+    """Title = the cover text again (≤ 20 chars for 小红书); tags = fixed set + city/community/type."""
+    from app.services.xhs_video_service import _cover_lines
+    keys = ("neighborhood", "municipality", "sqft", "above_grade_sqft", "bed", "bath", "garage_spaces",
+            "style", "property_type", "transaction_type", "list_price")
+    d = {k: getattr(listing, k, None) for k in keys}
+    lines = _cover_lines(d, lang)        # [community, rooms/type, area, price] (blanks dropped)
+    community_line = lines[0] if lines and lines[0] == (d.get("neighborhood") or d.get("municipality") or "").strip() else None
+    # 小红书 titles max out at 20 chars: keep rooms/type + price; drop community
+    # (it's in the tags) and then the area line until it fits.
+    candidates = [lines]
+    if community_line:
+        candidates.append(lines[1:])
+    candidates.append([x for x in lines if x is not community_line][:1] + lines[-1:])
+    title = next((" ".join(c) for c in candidates if len(" ".join(c)) <= 20), " ".join(candidates[-1])[:20])
+    if lang == "en":
+        # English cover lines are long; use a compact "4BR Detached $1.36M"
+        from app.services.xhs_video_service import _cover_price, _cover_type_en
+        try:
+            bed = int(float(d.get("bed") or 0))
+        except (TypeError, ValueError):
+            bed = 0
+        is_lease_ = "lease" in str(d.get("transaction_type") or "").lower()
+        price = _cover_price(d.get("list_price"), is_lease_, "en").replace("Only ", "")
+        parts = [f"{bed}BR" if bed else "", _cover_type_en(d.get("style"), d.get("property_type")), price]
+        title = " ".join(x for x in parts if x)
+        if len(title) > 20:
+            title = " ".join(x for x in (parts[0], parts[2]) if x)
+
+    city = (getattr(listing, "municipality", None) or getattr(listing, "city", None) or "").strip()
+    city_zh = _XHS_CITY_ZH.get(city.lower(), city)
+    community = (getattr(listing, "neighborhood", None) or "").strip()
+    is_lease = "lease" in str(getattr(listing, "transaction_type", "") or "").lower()
+    kind = "独立屋" if "detach" in str(getattr(listing, "property_type", "") or getattr(listing, "style", "") or "").lower() else ""
+    if lang == "en":
+        tags = [f"{city}RealEstate" if city else "", "TorontoRealEstate", "GTAHomes",
+                "HomesForRent" if is_lease else "HomesForSale", community.replace(" ", "")]
+    else:
+        tags = [f"{city_zh}{'租房' if is_lease else '买房'}" if city_zh else "", community,
+                "多伦多买房" if not is_lease else "多伦多租房", "加拿大房产", "多伦多地产经纪",
+                kind, "学区房" if not is_lease else ""]
+    seen, out = set(), []
+    for t in tags:
+        t = re.sub(r"\s+", "", t or "")
+        if t and t not in seen:
+            seen.add(t); out.append(t)
+    return title, out
+
+
+@scraper_routes.route("/xhs-post/<mls_number>", methods=["GET"])
+def xhs_post_info(mls_number):
+    """Latest video for this listing started after ?since=<epoch ms>: status, files, title, tags."""
+    denied = _require_agent()
+    if denied:
+        return denied
+    from flask_login import current_user
+    import json as _json
+    import psycopg2.extras
+    from app.services.xhs_db_jobs import _conn
+    try:
+        since_ms = int(request.args.get("since", "0"))
+    except ValueError:
+        since_ms = 0
+    conn = _conn()
+    try:
+        with conn.cursor(cursor_factory=psycopg2.extras.RealDictCursor) as cur:
+            cur.execute("""SELECT job_id, status, video_url, cover_url, error_msg, narration_text
+                             FROM xhs_video_jobs
+                            WHERE agent_id = %s AND mls_number = %s
+                              AND created_at >= to_timestamp(%s / 1000.0) - interval '2 minutes'
+                            ORDER BY created_at DESC LIMIT 1""",
+                        (current_user.id, mls_number, since_ms))
+            job = cur.fetchone()
+    finally:
+        conn.close()
+    if not job:
+        return jsonify({"status": "waiting"})
+    if job["status"] != "done" or not job["video_url"]:
+        return jsonify({"status": job["status"], "message": job.get("error_msg")})
+    lang = "zh"
+    try:
+        if _json.loads(job.get("narration_text") or "{}").get("lang") == "en":
+            lang = "en"
+    except Exception:
+        pass
+    listing = MlsListing.query.filter_by(mls_number=mls_number).first()
+    title, tags = _xhs_title_and_tags(listing, lang) if listing else (mls_number, [])
+    return jsonify({"status": "done", "job_id": job["job_id"], "video_url": job["video_url"],
+                    "cover_url": job["cover_url"], "title": title, "tags": tags, "lang": lang})
