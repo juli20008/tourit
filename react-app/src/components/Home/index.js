@@ -4,9 +4,9 @@ import { useT } from "../../utils/lang";
 import { Link } from "react-router-dom";
 import "../../css/home.css";
 import "../../css/community.css";
-import COMMUNITIES from "../../data/communities";
 import YorkDetachedChart from "./YorkDetachedChart";
 import Honors from "./Honors";
+import CommunityMap from "./CommunityMap";
 
 import houseBg     from "../../assets/house-bg.jpeg";
 import julie       from "../../assets/team/julie.jpg";
@@ -130,19 +130,10 @@ export default function Home() {
           <SectionHead
             eyebrow={t("重点社区", "Featured Communities")}
             title={t("重点社区介绍", "Neighbourhood Guides")}
-            sub={t("我们最熟悉的万锦和列治文山社区，点开查看学区、配套和在售房源。",
-                   "The Markham and Richmond Hill communities we know best. Open one for schools, amenities and current listings.")}
+            sub={t("我们最熟悉的万锦和列治文山社区。点击地图上的区块，查看学区、配套和在售房源。",
+                   "The Markham and Richmond Hill communities we know best. Click an area on the map for schools, amenities and listings.")}
           />
-          <div className="hp-areas hp-communities">
-            {COMMUNITIES.map((c) => (
-              <Link key={c.slug} to={`/community/${c.slug}`} className="hp-area">
-                <span className="hp-area-tag">{t(c.city[0], c.city[1])} · {t(c.tag[0], c.tag[1])}</span>
-                <span className="hp-area-name">{t(c.zh, c.en)}</span>
-                <span className="hp-area-en">{c.zh !== c.en ? t(c.en, c.zh) : ""}</span>
-                <i className="fa-solid fa-arrow-right hp-area-arrow" />
-              </Link>
-            ))}
-          </div>
+          <CommunityMap t={t} />
         </div>
       </section>
 

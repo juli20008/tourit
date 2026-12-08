@@ -193,7 +193,7 @@ const MapCore = withGoogleMap((props) => {
 		const overlayRef = useRef(null);
 		const t = useT();
 		const [schoolLayer, setSchoolLayer] = useState(null);
-		const [schoolMenuOpen, setSchoolMenuOpen] = useState(true);  // stays open until 关闭学区
+		const [schoolMenuOpen, setSchoolMenuOpen] = useState(() => !document.body.classList.contains("embed-mode"));  // open until 关闭学区 (collapsed in the homepage frame)
 		const [schoolLoading, setSchoolLoading] = useState(false);
 		const [hoverSchool, setHoverSchool] = useState(null);
 		const schoolDataRef = useRef(null);

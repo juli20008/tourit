@@ -335,3 +335,35 @@ a.hp-service:hover { background: var(--ivory); }
   .hp-mapframe { height: 560px; }
   .hp-mapframe-full { width: 100%; justify-content: center; }
 }
+
+/* ── COMMUNITY MAP (featured communities) ─────────────────────────────────────── */
+.cmap { display: grid; grid-template-columns: minmax(0, 1.75fr) minmax(0, 1fr); gap: 2.4rem; align-items: start; }
+.cmap-map { border: 1px solid var(--line); background: var(--paper); padding: .8rem; }
+.cmap-svg { width: 100%; height: auto; display: block; }
+.cmap-bg { fill: #f6f2ea; }
+.cmap-city { font-family: var(--serif-zh); font-size: 17px; font-weight: 600; fill: #b9ae9b; letter-spacing: .25em; }
+.cmap-road { fill: none; stroke: #e3dbcc; stroke-width: 1.3; }
+.cmap-roadlabel { font: 600 7px Arial, sans-serif; fill: #a89f8f; letter-spacing: .03em; pointer-events: none; }
+.cmap-hwy { fill: none; stroke: #cdb88f; stroke-width: 3.2; stroke-linejoin: round; }
+.cmap-hwybadge rect { fill: #b8955a; }
+.cmap-hwybadge text { font: 700 7.5px Arial, sans-serif; fill: #fff; }
+.cmap-area { fill: rgba(184,149,90,.22); stroke: #b8955a; stroke-width: 1.2; cursor: pointer; transition: fill .2s; }
+.cmap-area:hover, .cmap-area.on { fill: #161616; stroke: #161616; }
+.cmap-label { font-family: var(--serif-zh); font-size: 11.5px; font-weight: 600; fill: #161616; paint-order: stroke; stroke: rgba(246,242,234,.85); stroke-width: 2.5px; }
+.cmap-label.on { fill: #fff; stroke: none; }
+.cmap-note { font-size: .76rem; color: var(--muted); margin: .6rem .2rem 0; }
+.cmap-list { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--line); }
+.cmap-list a { position: relative; display: block; padding: .95rem 2.2rem .95rem .2rem; border-bottom: 1px solid var(--line); transition: background .2s, padding .2s; }
+.cmap-list a.on, .cmap-list a:hover { background: var(--ink); padding-left: 1rem; }
+.cmap-list-tag { display: block; font-size: .66rem; letter-spacing: .16em; color: var(--gold); font-weight: 600; margin-bottom: .2rem; }
+.cmap-list-name { font-family: var(--serif-zh); font-size: 1.2rem; font-weight: 600; color: var(--ink); }
+.cmap-list-name em { font-family: "Playfair Display", serif; font-style: italic; font-weight: 400; font-size: .85rem; color: var(--muted); margin-left: .6rem; }
+.cmap-list a.on .cmap-list-name, .cmap-list a:hover .cmap-list-name { color: #fff; }
+.cmap-list i { position: absolute; right: .8rem; top: 50%; transform: translateY(-50%); color: var(--gold); font-size: .8rem; }
+@media (max-width: 1024px) { .cmap { grid-template-columns: minmax(0, 1fr); } }
+@media (max-width: 700px) {
+  .cmap-map { padding: .4rem; }
+  .cmap-label { font-size: 17px; stroke-width: 3px; }
+  .cmap-roadlabel { display: none; }
+  .cmap-city { font-size: 22px; }
+}
