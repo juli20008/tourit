@@ -7,7 +7,6 @@ import "../../css/community.css";
 import COMMUNITIES from "../../data/communities";
 import YorkDetachedChart from "./YorkDetachedChart";
 import Honors from "./Honors";
-import mapPreview from "../../assets/map-preview.jpg";
 
 import houseBg     from "../../assets/house-bg.jpeg";
 import julie       from "../../assets/team/julie.jpg";
@@ -98,14 +97,6 @@ export default function Home() {
               </a>
             </div>
 
-            <Link to={MAP_URL} className="hp-hero-map">
-              <img src={mapPreview} alt={t("地图找房预览", "Map search preview")} />
-              <span className="hp-hero-map-text">
-                <span className="hp-hero-map-eyebrow">{t("地图找房", "Map Search")}</span>
-                <span className="hp-hero-map-title">{t("在售房源 · 学区边界 · 学校评分，一张地图看清", "Listings, school zones and school ratings on one map")}</span>
-                <span className="hp-hero-map-cta">{t("打开地图", "Open the map")} <i className="fa-solid fa-arrow-right" /></span>
-              </span>
-            </Link>
           </div>
 
           <div className="hp-hero-agents">
@@ -113,6 +104,20 @@ export default function Home() {
                    wechatQr={julieWechat} wechatUrl="https://u.wechat.com/kOjsmfi4TK7gT0ysUXBa_sw?s=2" />
             <Agent photo={sara} name="Sara Tian" phone="647-824-4898"
                    wechatQr={saraWechat} wechatUrl="https://u.wechat.com/IPNM0pzVn9DDpmt5tCEBdZw" />
+          </div>
+        </div>
+        <div className="hp-hero-mapwrap">
+          <div className="hp-mapframe-head">
+            <div>
+              <p className="hp-eyebrow hp-eyebrow-light">{t("地图找房", "Map Search")}</p>
+              <h2 className="hp-mapframe-title">{t("在这里直接找房：拖动地图、点开房源、打开学区图层", "Search right here: drag the map, open listings, turn on school zones")}</h2>
+            </div>
+            <Link to={MAP_URL} className="hp-btn hp-btn-solid hp-mapframe-full">
+              <i className="fa-solid fa-up-right-and-down-left-from-center" /> {t("全屏打开", "Open full screen")}
+            </Link>
+          </div>
+          <div className="hp-mapframe">
+            <iframe src={`${MAP_URL}?embed=1`} title={t("地图找房", "Map search")} loading="lazy" />
           </div>
         </div>
       </section>

@@ -320,3 +320,18 @@ a.hp-service:hover { background: var(--ivory); }
   .hp-hero-map img { width: 120px; height: 84px; }
   .hp-hero-map-title { font-size: .92rem; }
 }
+
+/* Live map-search frame at the bottom of the hero */
+.hp-hero { flex-direction: column; }
+.hp-hero-mapwrap { position: relative; z-index: 1; width: 100%; max-width: 1200px; margin: 0 auto; padding: 0 2.5rem 5rem; }
+.hp-mapframe-head { display: flex; justify-content: space-between; align-items: flex-end; gap: 2rem; margin-bottom: 1.2rem; flex-wrap: wrap; }
+.hp-mapframe-head .hp-eyebrow { margin-bottom: .6rem; }
+.hp-mapframe-title { font-family: var(--serif-zh); font-weight: 600; font-size: clamp(1.3rem, 2.2vw, 1.75rem); color: #fff; margin: 0; }
+.hp-mapframe-full { gap: .6rem; }
+.hp-mapframe { position: relative; height: 640px; background: #f3f3f1; border: 1px solid rgba(231,214,180,.45); box-shadow: 0 30px 70px rgba(0,0,0,.45); overflow: hidden; }
+.hp-mapframe iframe { width: 100%; height: 100%; border: 0; display: block; }
+@media (max-width: 700px) {
+  .hp-hero-mapwrap { padding: 0 1.25rem 3.5rem; }
+  .hp-mapframe { height: 560px; }
+  .hp-mapframe-full { width: 100%; justify-content: center; }
+}

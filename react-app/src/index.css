@@ -145,3 +145,10 @@ textarea:focus {
 	border-radius: 999px;
 	border: 2px solid #0f172a;
 }
+
+/* Embedded map search (homepage iframe, ?embed=1) */
+body.embed-mode .nav,
+body.embed-mode .app-footer,
+body.embed-mode .cb-btn,
+body.embed-mode .notification-div { display: none !important; }
+body.embed-mode .search-pg-wrap { height: 100vh !important; }

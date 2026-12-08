@@ -116,6 +116,11 @@ const WhitelabelTitle = () => {
 	return null;
 };
 
+// ?embed=1 — page shown inside the homepage map frame: no nav / footer / chat
+if (typeof window !== "undefined" && new URLSearchParams(window.location.search).get("embed") === "1") {
+	document.body.classList.add("embed-mode");
+}
+
 function App() {
 	const dispatch = useDispatch();
 
