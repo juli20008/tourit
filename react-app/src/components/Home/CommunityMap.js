@@ -1,63 +1,88 @@
-import React, { useState } from "react";
+import React, { useEffect, useRef, useState } from "react";
 import { Link, useHistory } from "react-router-dom";
-import MAP from "../../data/communityMap";
+import { Loader } from "@googlemaps/js-api-loader";
 import COMMUNITIES from "../../data/communities";
 
-// Featured communities as clickable areas on a stylised south York Region map,
-// with a linked list beside it (hovering either highlights both).
+// Featured communities on a real map. Boundaries are TRREB's own community
+// layer (same tiles the map search uses); each featured community gets a
+// clickable label at its centre. The list beside the map highlights in sync.
+
+const TRREB_TILES = "https://www.torontomls.net/BingCommunitiesMap/BingMapData/Layer_Communities";
+const quadKey = (x, y, z) => {
+  let k = "";
+  for (let i = z; i > 0; i--) {
+    const m = 1 << (i - 1);
+    k += String((x & m ? 1 : 0) + (y & m ? 2 : 0));
+  }
+  return k;
+};
+const MUTED = [
+  { elementType: "geometry", stylers: [{ saturation: -80 }, { lightness: 10 }] },
+  { featureType: "poi", stylers: [{ visibility: "off" }] },
+  { featureType: "transit", stylers: [{ visibility: "off" }] },
+  { featureType: "road", elementType: "labels.icon", stylers: [{ visibility: "off" }] },
+];
+
 export default function CommunityMap({ t }) {
   const history = useHistory();
   const [hover, setHover] = useState(null);
-  const go = (slug) => history.push(`/community/${slug}`);
+  const [failed, setFailed] = useState(false);
+  const mapDiv = useRef(null);
+  const labels = useRef({});           // slug -> label element
+
+  useEffect(() => {
+    let cancelled = false;
+    const apiKey = process.env.REACT_APP_GOOGLE_MAPS_API_KEY;
+    if (!apiKey) { setFailed(true); return undefined; }
+    new Loader({ apiKey, version: "weekly", libraries: ["geometry", "places"] }).load().then(() => {
+      if (cancelled || !mapDiv.current) return;
+      const gm = window.google.maps;
+      const map = new gm.Map(mapDiv.current, {
+        center: { lat: 43.878, lng: -79.36 }, zoom: window.innerWidth < 700 ? 11 : 12,
+        disableDefaultUI: true, zoomControl: true, gestureHandling: "cooperative", styles: MUTED,
+      });
+      map.overlayMapTypes.push(new gm.ImageMapType({
+        getTileUrl: (c, z) => `${TRREB_TILES}/${quadKey(c.x, c.y, z)}.png`,
+        tileSize: new gm.Size(256, 256), opacity: 0.75, name: "TRREB communities",
+      }));
+
+      class Label extends gm.OverlayView {
+        constructor(c) { super(); this.c = c; }
+        onAdd() {
+          const el = document.createElement("button");
+          el.className = "cmap-pin";
+          el.setAttribute("translate", "no");
+          el.textContent = t(this.c.zh, this.c.en);
+          el.onclick = () => history.push(`/community/${this.c.slug}`);
+          el.onmouseenter = () => setHover(this.c.slug);
+          el.onmouseleave = () => setHover(null);
+          labels.current[this.c.slug] = el;
+          this.el = el;
+          this.getPanes().overlayMouseTarget.appendChild(el);
+        }
+        draw() {
+          const p = this.getProjection().fromLatLngToDivPixel(new gm.LatLng(this.c.center[0], this.c.center[1]));
+          if (p && this.el) { this.el.style.left = `${p.x}px`; this.el.style.top = `${p.y}px`; }
+        }
+        onRemove() { this.el?.remove(); }
+      }
+      COMMUNITIES.forEach((c) => new Label(c).setMap(map));
+    }).catch(() => setFailed(true));
+    return () => { cancelled = true; };
+  }, []); // eslint-disable-line react-hooks/exhaustive-deps
+
+  // Keep map labels in sync with list hover
+  useEffect(() => {
+    Object.entries(labels.current).forEach(([slug, el]) => el.classList.toggle("on", slug === hover));
+  }, [hover]);
 
   return (
     <div className="cmap">
       <div className="cmap-map">
-        <svg viewBox={`0 0 ${MAP.w} ${MAP.h}`} className="cmap-svg" role="img"
-             aria-label={t("万锦和列治文山重点社区地图", "Map of featured Markham and Richmond Hill communities")}>
-          <rect x="0" y="0" width={MAP.w} height={MAP.h} className="cmap-bg" />
-          <text x={MAP.rh[0]} y={MAP.rh[1]} className="cmap-city">{t("列治文山", "RICHMOND HILL")}</text>
-          <text x={MAP.mk[0]} y={MAP.mk[1]} className="cmap-city" textAnchor="end">{t("万锦", "MARKHAM")}</text>
-
-          {MAP.roads.map((r) => <path key={r.name} d={r.d} className="cmap-road" />)}
-          <path d={MAP.h404} className="cmap-hwy" />
-          <path d={MAP.h407} className="cmap-hwy" />
-
-          {COMMUNITIES.map((c) => {
-            const g = MAP.comm[c.slug];
-            if (!g) return null;
-            return (
-              <path key={c.slug} d={g.d}
-                className={`cmap-area ${hover === c.slug ? "on" : ""}`}
-                onMouseEnter={() => setHover(c.slug)} onMouseLeave={() => setHover(null)}
-                onClick={() => go(c.slug)}>
-                <title>{t(c.zh, c.en)}</title>
-              </path>
-            );
-          })}
-
-          {MAP.roads.map((r) => (
-            <text key={r.name + "-l"} x={r.lab[0]} y={r.lab[1]} className="cmap-roadlabel"
-              textAnchor="middle" transform={r.dir === "ns" ? `rotate(-80 ${r.lab[0]} ${r.lab[1]})` : undefined}>{r.name}</text>
-          ))}
-          <g className="cmap-hwybadge">
-            <rect x={MAP.lab404[0] - 13} y={MAP.lab404[1] - 7} width="26" height="13" rx="3" />
-            <text x={MAP.lab404[0]} y={MAP.lab404[1] + 3} textAnchor="middle">404</text>
-            <rect x={MAP.lab407[0] - 13} y={MAP.lab407[1] - 7} width="26" height="13" rx="3" />
-            <text x={MAP.lab407[0]} y={MAP.lab407[1] + 3} textAnchor="middle">407</text>
-          </g>
-
-          {COMMUNITIES.map((c) => {
-            const g = MAP.comm[c.slug];
-            if (!g) return null;
-            const label = t(c.zh, c.en);
-            return (
-              <text key={c.slug + "-n"} x={g.cx} y={g.cy + 4} textAnchor="middle"
-                className={`cmap-label ${hover === c.slug ? "on" : ""}`} pointerEvents="none">{label}</text>
-            );
-          })}
-        </svg>
-        <p className="cmap-note">{t("社区范围为示意，以 TRREB 社区划分为准。", "Boundaries are approximate; TRREB community boundaries apply.")}</p>
+        <div ref={mapDiv} className="cmap-gmap">
+          {failed && <div className="cmap-fallback">{t("地图加载失败，请使用右侧列表。", "Map unavailable — use the list.")}</div>}
+        </div>
+        <p className="cmap-note">{t("社区边界为 TRREB 社区划分。点击社区名称查看介绍。", "Boundaries: TRREB communities. Click a name to open its guide.")}</p>
       </div>
 
       <ul className="cmap-list">
