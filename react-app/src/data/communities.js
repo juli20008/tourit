@@ -11,7 +11,7 @@ const COMMUNITIES = [
   {
     slug: "berczy", zh: "Berczy", en: "Berczy", city: ["万锦", "Markham"],
     tag: ["名校热门", "Top schools"],
-    match: ["Berczy"], center: [43.889, -79.291],
+    match: ["Berczy"], center: [43.8906, -79.3045],
     tagline: ["规划完善的家庭社区，名校环绕", "A planned family community surrounded by top schools"],
     intro: [
       "Berczy 位于万锦市中北部，是 2000 年前后规划建成的成熟社区。街道整齐、公园和步道串联各个住宅区，生活氛围安静友好，是万锦华人家庭最受欢迎的社区之一。",
@@ -40,7 +40,7 @@ const COMMUNITIES = [
   {
     slug: "angus-glen", zh: "Angus Glen", en: "Angus Glen", city: ["万锦", "Markham"],
     tag: ["高尔夫社区", "Golf community"],
-    match: ["Angus Glen"], center: [43.893, -79.327],
+    match: ["Angus Glen"], center: [43.8862, -79.3224],
     tagline: ["高尔夫球场旁的高端社区", "An upscale community beside a championship golf course"],
     intro: [
       "Angus Glen 以社区旁的 Angus Glen 高尔夫俱乐部得名，两座锦标赛级球场曾举办加拿大公开赛。社区以大户型独立屋为主，环境优美，配套有大型社区中心和图书馆。",
@@ -70,7 +70,7 @@ const COMMUNITIES = [
     slug: "unionville", zh: "Unionville", en: "Unionville", city: ["万锦", "Markham"],
     tag: ["历史名镇", "Historic village"],
     match: ["Unionville", "Village Green-South Unionville", "Markville"],
-    center: [43.868, -79.312],
+    center: [43.8617, -79.3265],
     tagline: ["百年老街与名校兼具的经典社区", "A classic community with a historic main street and strong schools"],
     intro: [
       "Unionville 是万锦最有名的老社区，Main Street Unionville 保留了十九世纪的街景，咖啡馆、餐厅和小店林立。社区成熟、树木高大，又有知名的艺术高中，一直是大多伦多的热门学区。",
@@ -99,7 +99,7 @@ const COMMUNITIES = [
   {
     slug: "wismer", zh: "Wismer", en: "Wismer", city: ["万锦", "Markham"],
     tag: ["新社区 · 近 GO", "New, near GO"],
-    match: ["Wismer"], center: [43.898, -79.262],
+    match: ["Wismer"], center: [43.8973, -79.2784],
     tagline: ["靠近 GO 站的新兴家庭社区", "A newer family community near the GO train"],
     intro: [
       "Wismer 位于万锦东北部，2000 年代陆续建成，房屋较新、社区规划整齐。区内有 Mount Joy GO 站，通勤多伦多市中心很方便，学校也有不错的口碑。",
@@ -128,7 +128,7 @@ const COMMUNITIES = [
   {
     slug: "rouge-woods", zh: "Rouge Woods", en: "Rouge Woods", city: ["列治文山", "Richmond Hill"],
     tag: ["IB 名校学区", "IB school zone"],
-    match: ["Rouge Woods"], center: [43.884, -79.392],
+    match: ["Rouge Woods"], center: [43.8862, -79.4065],
     tagline: ["列治文山东部的热门名校社区", "A popular school-focused community in east Richmond Hill"],
     intro: [
       "Rouge Woods 位于列治文山东部，靠近 404 高速，是华人家庭非常集中的社区。周边有提供 IB 课程的知名高中和口碑很好的小学，社区安静整洁，生活配套齐全。",
@@ -157,7 +157,7 @@ const COMMUNITIES = [
   {
     slug: "westbrook", zh: "Westbrook", en: "Westbrook", city: ["列治文山", "Richmond Hill"],
     tag: ["名校社区", "Top schools"],
-    match: ["Westbrook"], center: [43.893, -79.455],
+    match: ["Westbrook"], center: [43.8941, -79.4563],
     tagline: ["列治文山西部安静成熟的名校社区", "A quiet, established school community in west Richmond Hill"],
     intro: [
       "Westbrook 位于列治文山西部，是成熟的高品质住宅区。社区绿树成荫、湖泊和步道环绕，周边有大多伦多排名靠前的公立高中，是重视教育的家庭的热门选择。",
@@ -186,7 +186,7 @@ const COMMUNITIES = [
   {
     slug: "observatory", zh: "Observatory", en: "Observatory", city: ["列治文山", "Richmond Hill"],
     tag: ["天文台公园", "Observatory park"],
-    match: ["Observatory"], center: [43.862, -79.420],
+    match: ["Observatory"], center: [43.8604, -79.4226],
     tagline: ["历史天文台旁的宁静社区", "A quiet community around a historic observatory"],
     intro: [
       "Observatory 社区以 David Dunlap 天文台命名。这座 1935 年建成的天文台曾拥有加拿大最大的望远镜，如今周边大片土地成为公园和绿地，社区环境开阔安静。",
@@ -215,7 +215,7 @@ const COMMUNITIES = [
   {
     slug: "bayview-hill", zh: "富豪山庄", en: "Bayview Hill", city: ["列治文山", "Richmond Hill"],
     tag: ["豪宅区", "Luxury enclave"],
-    match: ["Bayview Hill"], center: [43.862, -79.393],
+    match: ["Bayview Hill"], center: [43.8686, -79.4030],
     tagline: ["大多伦多北部的顶级豪宅社区", "One of the most prestigious luxury enclaves north of Toronto"],
     intro: [
       "富豪山庄（Bayview Hill）位于列治文山东南部，以大地块、定制豪宅和优质学区闻名，是大多伦多北部最高端的住宅区之一。社区安静私密，紧邻 404 和 407 高速。",
