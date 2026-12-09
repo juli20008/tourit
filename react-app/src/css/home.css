@@ -362,3 +362,14 @@ a.hp-service:hover { background: var(--ivory); }
 }
 .cmap-pin:hover, .cmap-pin.on { background: #161616; color: #fff; border-color: #161616; transform: translate(-50%, -50%) scale(1.08); z-index: 2; }
 @media (max-width: 700px) { .cmap-gmap { height: 420px; } .cmap-pin { font-size: 12px; padding: 4px 9px; } }
+
+/* Market section: big York chart + Markham / Richmond Hill mini charts */
+.hp-market-grid { display: grid; grid-template-columns: minmax(0, 1.85fr) minmax(0, 1fr); gap: 1.4rem; align-items: stretch; }
+.hp-market-side { display: flex; flex-direction: column; gap: 1.4rem; }
+.hp-market-side .cm-trend-card { margin: 0; max-width: none; flex: 1; padding: 1rem 1.1rem .8rem; }
+.hp-market-side .ctc-title { font-size: 1rem; }
+.hp-market-side .ctc-key { font-size: .7rem; gap: .6rem; }
+.hp-market-side .ctc-foot { font-size: .8rem; }
+@media (max-width: 1024px) { .hp-market-grid { grid-template-columns: minmax(0, 1fr); } }
+.hp-market-side .ctc-svg .ydc-axis { font-size: 17px; }
+.hp-market-side .ctc-svg .ctc-peak, .hp-market-side .ctc-svg .ctc-end { font-size: 18px; }

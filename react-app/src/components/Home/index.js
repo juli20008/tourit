@@ -5,6 +5,7 @@ import { Link } from "react-router-dom";
 import "../../css/home.css";
 import "../../css/community.css";
 import YorkDetachedChart from "./YorkDetachedChart";
+import CityTrendChart from "../Community/CityTrendChart";
 import Honors from "./Honors";
 import CommunityMap from "./CommunityMap";
 
@@ -168,8 +169,14 @@ export default function Home() {
             sub={t("2026 年 1–11 月各市独立屋成交价，可切换均价 / 中位价，并与 2025 年同期对比。",
                    "Detached sale prices by city, Jan–Nov 2026 — switch average / median and compare with 2025.")}
           />
-          <div className="hp-chart-card">
-            <YorkDetachedChart t={t} />
+          <div className="hp-market-grid">
+            <div className="hp-chart-card">
+              <YorkDetachedChart t={t} />
+            </div>
+            <div className="hp-market-side">
+              <div className="cm-trend-card"><CityTrendChart cityEn="Markham" t={t} /></div>
+              <div className="cm-trend-card"><CityTrendChart cityEn="Richmond Hill" t={t} /></div>
+            </div>
           </div>
           <div className="hp-chart-links">
             <a href={DETACHED_REPORT_URL} {...ext} className="hp-link-arrow">{t("完整独立屋市场报告", "Full detached report")} <i className="fa-solid fa-arrow-right" /></a>
